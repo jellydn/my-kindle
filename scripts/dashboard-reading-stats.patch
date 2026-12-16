@@ -1,0 +1,78 @@
+diff --git a/src/rootfs/usr/local/bin/dashboard-fetch b/src/rootfs/usr/local/bin/dashboard-fetch
+index 7cdf7df..709d89e 100755
+--- a/src/rootfs/usr/local/bin/dashboard-fetch
++++ b/src/rootfs/usr/local/bin/dashboard-fetch
+@@ -359,6 +359,63 @@ def action(conf, ident):
+     return 1
+ 
+ 
++# ---- reading and to-do ----------------------------------------------------------
++
++READER_DIR = "/mnt/us/linux/reader"
++TODO_FILE = "/mnt/us/todo/todo.txt"
++
++
++def stats(conf, out):
++    """A few lines about this Kindle: Books' state files (path, title, page,
++    pages, opened) and the open items of the Todo app. Only what is really
++    there is shown."""
++    rows = []
++    books = []
++    try:
++        names = os.listdir(READER_DIR)
++    except OSError:
++        names = []
++    for name in names:
++        if not name.endswith(".txt"):
++            continue
++        st = {}
++        try:
++            with open(os.path.join(READER_DIR, name), encoding="utf-8", errors="replace") as f:
++                for raw in f:
++                    k, _, v = raw.rstrip("\n").partition(" ")
++                    if k in ("path", "title", "page", "pages", "opened"):
++                        st[k] = v
++        except OSError:
++            continue
++        if st.get("path"):
++            books.append(st)
++    if books:
++        last = max(books, key=lambda b: int(b.get("opened", 0) or 0))
++        title = last.get("title") or os.path.basename(last["path"])
++        rows.append(["Last book", clean(title)[:60]])
++        page = int(last.get("page", 0) or 0)
++        pages = int(last.get("pages", 0) or 0)
++        if pages > 0:
++            rows.append(["Progress", "%d of %d (%d%%)" % (page + 1, pages, round(100.0 * (page + 1) / pages))])
++        rows.append(["Books opened", str(len(books))])
++    todo = []
++    try:
++        with open(TODO_FILE, encoding="utf-8", errors="replace") as f:
++            for raw in f:
++                raw = raw.rstrip("\n")
++                if raw.startswith("0\t") and raw[2:]:
++                    todo.append(raw[2:])
++    except OSError:
++        pass
++    rows.append(["To do", "%d open" % len(todo)])
++    for t in todo[:5]:
++        rows.append(["• " + clean(t)[:40], ""])
++    out.append(["srvtitle", "Reading & to-do"])
++    for label, value in rows[:16]:
++        out.append(["line", label, value])
++
++
++
+ # ---- main ---------------------------------------------------------------------
+ 
+ def fetch(conf):
+@@ -368,7 +425,8 @@ def fetch(conf):
+         out.append(["place", clean(conf["place"])])
+     for name, job in (("Weather", lambda: weather(conf, out)),
+                       ("Calendar", lambda: calendars(conf, out, now, errors)),
+-                      ("Server", lambda: server(conf, out))):
++                      ("Server", lambda: server(conf, out)),
++                      ("Stats", lambda: stats(conf, out))):
+         try:
+             job()
+         except Exception as e:

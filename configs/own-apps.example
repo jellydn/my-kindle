@@ -1,0 +1,17 @@
+# Example launcher list for /etc/own/apps
+# Format: Label|icon|command   (the command runs through sh -c)
+# Icons: quill book skull globe page pencil wifi cube crown gear drop terminal knight paper key calendar
+# Back it up first: cp /etc/own/apps /root/apps.bak
+Browser|globe|/usr/local/bin/browser
+Sketch|pencil|/usr/local/bin/sketch
+Notes|page|/usr/local/bin/notes
+Books|book|/usr/local/bin/books
+Todo|page|/usr/local/bin/todo
+Continue|book|/usr/local/bin/continue-reading
+Dashboard|calendar|/usr/local/bin/dashboard
+SSH|key|/usr/local/bin/sshapp
+arXiv|paper|/usr/local/bin/arxiv
+Terminal|terminal|/usr/local/bin/term
+Chess|knight|/usr/local/bin/chess
+Wi-Fi|wifi|/usr/local/bin/wifi
+Settings|gear|/usr/local/bin/settings

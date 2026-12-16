@@ -1,0 +1,18 @@
+# Dashboard settings, /mnt/us/linux/dashboard.conf
+# See dashboard.conf.example on the device for every option.
+days = 3
+units = metric
+refresh_minutes = 15
+sleep_screen = no
+
+# Weather from Open-Meteo (no account).
+latitude = 1.3521
+longitude = 103.8198
+place = Singapore
+
+# Calendars: one "ics =" line per calendar with its secret iCal address.
+#ics = https://calendar.google.com/calendar/ical/.../basic.ics
+
+# A server on your computer (tools/dashboard-server.py prints server/token).
+#server = http://192.168.1.10:8765
+#token = paste-the-token-here

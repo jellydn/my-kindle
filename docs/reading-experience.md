@@ -1,0 +1,81 @@
+# Reading experience (Books)
+
+## How Books renders
+
+Inkwell's `Books` and `arXiv` apps render through MuPDF (1.27.2 on this
+device): a `mutool run` process stays open with the document loaded, so a
+page turn does not reload the file. The only reading CSS lives in
+`/usr/local/share/inkwell/render.js`:
+
+```js
+setUserCSS(
+  "body { margin: 0.4em 0 !important; line-height: 1.45; } \
+p { text-align: justify; hyphens: auto; margin-bottom: 0.65em; }",
+  true,
+);
+```
+
+The `line-height` and paragraph margin are additions. Back up first
+(`cp render.js /root/render.js.orig`) and restore to revert. MuPDF honours
+CSS only partially, so a change must be checked by reading a real book.
+
+Ideas worth trying in that line:
+
+- `text-indent: 1.5em` and no paragraph margin, for books that come out as a
+  wall of text;
+- `hyphens: none`, if the hyphenation dictionaries look odd;
+- a narrower body (`margin: 0.4em 1em`) for shorter lines.
+
+## Fonts
+
+Inkwell ships nine TTFs in `/usr/share/fonts/inkwell/`: Inter (UI), Cormorant
+Garamond (display serif), Caveat, JetBrains Mono and DejaVu chess symbols.
+Extra TTFs dropped into that folder work as MuPDF fallback. Added here (all
+OFL): Noto Serif (regular/bold/italic), Bitter (regular/medium/bold) and
+Lexend Deca (regular/medium/bold).
+
+But Books prefers fonts embedded in the EPUB. The bigger win is preparing
+the book in Calibre first: embed a screen-friendly serif (Literata, Charter,
+Bitter), strip publisher margins, fix broken metadata.
+
+## Refresh behaviour
+
+Measured by the Inkwell project on this class of hardware:
+
+| Waveform    | Time   | Used for                            |
+| ----------- | ------ | ----------------------------------- |
+| A2          | 190 ms | black and white only: typing, games |
+| DU          | 380 ms | fast page updates                   |
+| GC16 / GL16 | 660 ms | page changes with grey              |
+
+A full flash runs every 6th page on the PW4 (8th on the PW3) to clear
+ghosting. This is compiled into each app, not a setting; the ghosting report
+is upstream issue [#8](https://github.com/pragyaangaur/inkwell/issues/8).
+
+## What is missing in Books
+
+- Dictionary and word lookup: upstream issue [#12](https://github.com/pragyaangaur/inkwell/issues/12).
+- Highlights, notes and comments: upstream issue [#13](https://github.com/pragyaangaur/inkwell/issues/13).
+- A device passcode: upstream issue [#11](https://github.com/pragyaangaur/inkwell/issues/11).
+
+Until those exist, the alternatives are KOReader, Verso or CrossPoint, which
+all have some of them; see
+[../experiments/reader-comparison.md](../experiments/reader-comparison.md).
+Verso is the one already installed that has dictionaries, highlights and
+notes.
+
+## Dashboard reading stats
+
+`dashboard-fetch` (patched, see `scripts/dashboard-reading-stats.patch`)
+shows on the Dashboard:
+
+- the last book and its progress, read from `/mnt/us/linux/reader/*.txt`;
+- how many books have been opened;
+- the open items of the Todo app from `/mnt/us/todo/todo.txt`.
+
+## Battery notes
+
+- Sleep after 15 minutes without a touch, or with the power button.
+- The Dashboard keeps the device awake while open, so do not leave it up for
+  days without the charger.
+- Books reopens on the exact page after sleep.

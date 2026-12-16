@@ -1,0 +1,40 @@
+# Links and upstream issues
+
+## Inkwell (the system on the Kindle)
+
+- Project: https://github.com/pragyaangaur/Inkwell
+- PW4 port: https://github.com/akaped/Inkwell
+- The device page of our own setup notes: [../docs/getting-started.md](../docs/getting-started.md)
+
+Issues opened from this device:
+
+| Issue                                                    | Topic                                                  |
+| -------------------------------------------------------- | ------------------------------------------------------ |
+| [#8](https://github.com/pragyaangaur/inkwell/issues/8)   | Persistent UI ghosting on the PW4                      |
+| [#9](https://github.com/pragyaangaur/inkwell/issues/9)   | Improve EPUB reading: typography and E Ink settings    |
+| [#11](https://github.com/pragyaangaur/inkwell/issues/11) | Optional passcode to lock the device                   |
+| [#12](https://github.com/pragyaangaur/inkwell/issues/12) | Dictionary and word lookup in Books                    |
+| [#13](https://github.com/pragyaangaur/inkwell/issues/13) | Highlights, notes and comments in Books                |
+| [#14](https://github.com/pragyaangaur/inkwell/issues/14) | Plans for a library server like BookOrbit (OPDS, sync) |
+
+## Readers
+
+- Books (built in) - MuPDF: https://mupdf.com
+- CrossPoint: https://github.com/crosspoint-reader/crosspoint-reader
+  - Kindle port: https://github.com/chamnit/crosspoint-kindle
+  - PW4 freeze report: https://github.com/chamnit/crosspoint-kindle/issues/10
+- KOReader: https://github.com/koreader/koreader
+- Verso: https://github.com/ShaderCompilation/Verso
+- ShamsaInk: https://github.com/ardeshirj/shamsaink
+- AnkINK: https://github.com/nimamox/AnkINK
+
+## Library server
+
+- BookOrbit: https://bookorbit.app (https://github.com/bookorbit/bookorbit)
+- Local notes: [../docs/bookorbit.md](../docs/bookorbit.md)
+
+## Sibling repos
+
+- my-xteink: https://github.com/jellydn/my-xteink
+- my-ai-tools: https://github.com/jellydn/my-ai-tools
+- PR with the X4C/PW4 comparison: https://github.com/jellydn/my-xteink/pull/1
