@@ -31,6 +31,13 @@ All books from `/mnt/us/documents` were copied to `~/Books/books` over SSH
 (per-file, resumable, see [../docs/usb-and-ssh.md](../docs/usb-and-ssh.md)):
 36 books (EPUB, MOBI, AZW/AZW3, PDF), about 375 MB.
 
+## Books from Apple Books
+
+The Mac's Apple Books library is a second source: 18 DRM-free EPUBs were
+repacked out of Apple's unpacked format and added to `books/` (one store
+purchase was DRM'd and stayed behind). See
+[apple-books-sync.md](apple-books-sync.md).
+
 ## Triggering a scan from the command line
 
 The web UI has a scan button, but the API also works. The NestJS API lives
