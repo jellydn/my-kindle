@@ -31,11 +31,16 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 
 ## What is in this repo
 
-![Inkwell home screen](docs/images/home.png)
-![Dashboard with weather, calendar, AI usage, reading and to-do](docs/images/dashboard.png)
+<p>
+  <img src="docs/images/home.png" alt="Inkwell home screen" width="300">
+  <img src="docs/images/dashboard.png" alt="Dashboard with weather, calendar, AI usage, reading and to-do" width="560">
+</p>
+
+The home screen, and the Dashboard with weather, calendar, AI usage, reading
+progress and the open to-do items.
 
 Notes and small pieces of code from actually using the device: what worked, what
-froze, and why. Two custom pieces are kept here in full:
+froze, and why. The custom pieces are kept here in full:
 
 - `scripts/todo.c` - a Todo app for Inkwell's launcher, built against Inkwell's own UI headers.
 - `scripts/dashboard-reading-stats.patch` - a patch for `dashboard-fetch` that shows the last book, progress and open todo items on the Dashboard.
