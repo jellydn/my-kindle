@@ -40,6 +40,9 @@ bold, bold italic, medium, medium italic).
 SSHPASS='<device password>' scripts/install-fonts.sh
 ```
 
+Comparison at reading size — 11 pt, 300 ppi, the page width of this device:
+![Literata, Bitter and Atkinson Hyperlegible Next at Paperwhite scale](images/reader-fonts.png)
+
 To force a face for every book, add `font-family: Literata, serif !important;`
 to the `body` rule and restart the UI; an EPUB's own embedded font otherwise
 wins. Bookerly is deliberately absent: it ships with Amazon's firmware and
