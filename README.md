@@ -48,10 +48,10 @@ froze, and why. Two custom pieces are kept here in full:
 - [x] Back up every book from the Kindle into BookOrbit.
 - [x] Sync DRM-free Apple Books into BookOrbit and onto the Kindle.
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
-- [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK).
+- [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK); only Verso stays installed.
 - [ ] Overnight battery test.
-- [ ] CrossPoint v0.3.2 still freezes from the stock UI (reported); retest after the next upstream fix.
-- [ ] Retry the other readers that hung after upstream fixes.
+- [ ] CrossPoint v0.3.2 still freezes from the stock UI (reported upstream); removed from the device, retesting needs a reinstall.
+- [ ] Verso under Inkwell waits on upstream (ShaderCompilation/Verso#102).
 - [ ] Send fixes upstream.
 
 ## Notes

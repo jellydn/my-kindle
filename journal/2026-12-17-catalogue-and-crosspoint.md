@@ -65,3 +65,17 @@ Nothing to test on the device until they answer.
 - The visual check of the home screen and clock after the timezone change.
 - The Books line-height/paragraph-spacing verdict, from reading a real book.
 - Verso's answer on Inkwell support.
+
+## Removing the extra readers
+
+Plugged the Kindle into the Mac (it mounts as a USB drive at `/Volumes/Kindle`)
+and cleared out everything except Verso and Inkwell's own apps. Backed up
+first, as zstd tarballs in `~/Backups/kindle-apps/2026-12-17/`: KOReader
+(116 MB), ShamsaInk (16 MB), CrossPoint (4.9 MB). Then deleted `/koreader`,
+`/shamsaink`, `/crosspoint`, their KUAL extensions and their library
+scriptlets, and the leftover `.sdr` folders.
+
+Kept: Verso (73 MB, launches from the library), Inkwell and the Library app,
+the Kindle's own folders, KUAL with its tooling (kterm, MRInstaller,
+renameotabin, kindlefetch), the six fonts, and AnkINK for now — it is an Anki
+review client, not a reader, and 49 MB.

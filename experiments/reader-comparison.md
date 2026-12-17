@@ -3,12 +3,17 @@
 All readers were tried on the same PW4 with Inkwell running. None of these is
 a recommendation to replace Books; the point is which ones can even run.
 
+**Device state (2026-12-17):** only Verso (stock UI) and Inkwell's own apps are
+installed. KOReader, ShamsaInk and CrossPoint were removed to free the
+userstore; tarballs are in `~/Backups/kindle-apps/2026-12-17/` (koreader,
+shamsaink, crosspoint) if one is needed again.
+
 | Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                                            |
 | ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode                      |
-| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher; v0.3.2 targets the PW4 start-up freeze | Works under Inkwell, confirmed interactively. Stock-UI start untested on v0.3.2, see below                                        |
-| **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung                       |
-| **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log                                                                       |
+| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher; v0.3.2 targets the PW4 start-up freeze | Works under Inkwell, confirmed interactively. Stock-UI start untested on v0.3.2, see below; removed 2026-12-17                    |
+| **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung; removed 2026-12-17   |
+| **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log; removed 2026-12-17                                                   |
 | **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
 | **AnkINK**                         | Anki review client                                                     | No                                                             | Draws through Amazon's Mesquite browser, which only exists in the stock UI. Installed for stock-UI use                            |
 
@@ -27,9 +32,10 @@ under Inkwell it works.
 v0.3.2 (2026-12-16) answered that report: the power-key probe that grabbed the
 input device is gone, the log names every input device before opening it, and
 a 45-second start-up watchdog (`CPK_START_TIMEOUT`) is meant to hand the screen
-back on a hung start. Installed on this PW4 (9.1 MB at
+back on a hung start. It was installed on this PW4 (9.1 MB at
 `/mnt/us/extensions/crosspoint`, plus the "CrossPoint Reader" scriptlet and
-six fonts).
+six fonts) and removed again on 2026-12-17 (tarball in
+`~/Backups/kindle-apps/2026-12-17/`).
 
 Tested it from the stock UI: **still freezes, one stage later.** The input
 stall is gone (power key and touch both found, no grab), but the log stops
