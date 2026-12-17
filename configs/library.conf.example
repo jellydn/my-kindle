@@ -1,0 +1,5 @@
+# /mnt/us/linux/library.conf - BookOrbit OPDS for the Library app
+# The user is an "OPDS user" created in BookOrbit, not the web login.
+server = http://192.168.1.38:8765
+user = kindle
+pass = change-me

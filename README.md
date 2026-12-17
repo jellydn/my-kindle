@@ -23,6 +23,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Connectivity    | [USB, SSH and file transfer](docs/usb-and-ssh.md)                      |
 | Library server  | [BookOrbit on the Mac](docs/bookorbit.md)                              |
 | Apple Books     | [Syncing Apple Books in](docs/apple-books-sync.md)                     |
+| Catalogue app   | [Browsing BookOrbit on the Kindle](docs/library-app.md)                |
 | Experiments     | [Reader comparison](experiments/reader-comparison.md)                  |
 | Resources       | [Links and upstream issues](resources/links.md)                        |
 | Journal         | [First day with Inkwell — 2026-12-16](journal/2026-12-16-first-day.md) |
@@ -35,6 +36,7 @@ froze, and why. Two custom pieces are kept here in full:
 - `scripts/todo.c` - a Todo app for Inkwell's launcher, built against Inkwell's own UI headers.
 - `scripts/dashboard-reading-stats.patch` - a patch for `dashboard-fetch` that shows the last book, progress and open todo items on the Dashboard.
 - `scripts/sync-apple-books.sh` - repacks DRM-free Apple Books (which Apple stores as unpacked EPUB folders) and copies them into BookOrbit and onto the Kindle.
+- `scripts/library.c` - a Library app that lists the BookOrbit OPDS feed on the Kindle and downloads a book straight into Books.
 - `configs/` - example launcher list and Dashboard configuration.
 
 ## Roadmap
@@ -45,6 +47,7 @@ froze, and why. Two custom pieces are kept here in full:
 - [x] Dashboard with weather, calendar and reading stats.
 - [x] Back up every book from the Kindle into BookOrbit.
 - [x] Sync DRM-free Apple Books into BookOrbit and onto the Kindle.
+- [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK).
 - [ ] Overnight battery test.
 - [ ] Retry the readers that hung after upstream fixes.

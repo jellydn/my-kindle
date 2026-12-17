@@ -18,6 +18,7 @@ Browser|globe|/usr/local/bin/browser
 Sketch|pencil|/usr/local/bin/sketch
 Notes|page|/usr/local/bin/notes
 Books|book|/usr/local/bin/books
+Library|cube|/usr/local/bin/library
 Todo|page|/usr/local/bin/todo
 Continue|book|/usr/local/bin/continue-reading
 Dashboard|calendar|/usr/local/bin/dashboard
@@ -88,6 +89,14 @@ p=$(sed -n 's/^path //p' "$f" | head -n 1)
 [ -n "$p" ] || exit 0
 exec /usr/local/bin/books "$p"
 ```
+
+### Library (`scripts/library.c`)
+
+Browses the BookOrbit catalogue over OPDS, downloads a book into
+`/mnt/us/documents` and opens it in Books. Config in
+`/mnt/us/linux/library.conf`; `library --check` prints the feed count over
+SSH without touching the screen. Details:
+[../docs/library-app.md](../docs/library-app.md).
 
 ## Launcher wrappers for stock-UI apps
 
