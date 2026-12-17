@@ -1,0 +1,52 @@
+--- a/src/rootfs/usr/local/bin/dashboard-fetch
++++ b/src/rootfs/usr/local/bin/dashboard-fetch
+@@ -327,7 +327,9 @@
+ 
+ def server(conf, out):
+     base = conf.get("server", "").rstrip("/")
+-    if not base:
++    if not base or not base.startswith("http"):
++        # "server = local" keeps the section on screen for the lines this
++        # script builds here, without calling a computer.
+         return
+     data = json.loads(get(base + "/kindle", server_headers(conf)))
+     if data.get("title"):
+@@ -365,6 +367,26 @@
+ TODO_FILE = "/mnt/us/todo/todo.txt"
+ 
+ 
++def ai_usage(conf):
++    """Lines from the CodexBar endpoint on the Mac (scripts/ai-usage-endpoint.py).
++
++    Optional: without ai_usage in dashboard.conf this returns nothing and the
++    section keeps its reading and to-do lines only."""
++    url = conf.get("ai_usage", "")
++    if not url:
++        return []
++    try:
++        headers = {"X-Inkwell-Token": conf.get("ai_usage_token", "")}
++        data = json.loads(get(url, headers))
++    except Exception:
++        return []
++    rows = []
++    for item in (data.get("lines") or [])[:8]:
++        if isinstance(item, (list, tuple)) and len(item) == 2:
++            rows.append([clean(str(item[0]))[:38], clean(str(item[1]))[:40]])
++    return rows
++
++
+ def stats(conf, out):
+     """A few lines about this Kindle: Books' state files (path, title, page,
+     pages, opened) and the open items of the Todo app. Only what is really
+@@ -410,8 +432,9 @@
+     rows.append(["To do", "%d open" % len(todo)])
+     for t in todo[:5]:
+         rows.append(["• " + clean(t)[:40], ""])
+-    out.append(["srvtitle", "Reading & to-do"])
+-    for label, value in rows[:16]:
++    ai = ai_usage(conf)
++    out.append(["srvtitle", "AI usage & reading" if ai else "Reading & to-do"])
++    for label, value in (ai + rows)[:16]:
+         out.append(["line", label, value])
+ 
+ 

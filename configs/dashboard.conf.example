@@ -16,3 +16,12 @@ place = Singapore
 # A server on your computer (tools/dashboard-server.py prints server/token).
 #server = http://192.168.1.10:8765
 #token = paste-the-token-here
+
+# The Dashboard only draws the lines section when 'server' is set. 'local'
+# keeps it for the lines dashboard-fetch builds on the device: reading and
+# to-do, plus AI usage when ai_usage is set.
+server = local
+
+# AI usage from CodexBar on the Mac (scripts/ai-usage-endpoint.py).
+#ai_usage = http://192.168.1.38:8787/usage
+#ai_usage_token = the token in ~/.config/inkwell/ai-usage-token

@@ -79,3 +79,26 @@ Kept: Verso (73 MB, launches from the library), Inkwell and the Library app,
 the Kindle's own folders, KUAL with its tooling (kterm, MRInstaller,
 renameotabin, kindlefetch), the six fonts, and AnkINK for now — it is an Anki
 review client, not a reader, and 49 MB.
+
+## Dashboard: the to-do lines and AI usage
+
+The reading and to-do lines were being fetched and written to
+`linux/dashboard.cache` all along, but the screen showed only weather and
+calendar. Cause: `dashboard.c` draws the lines section only when
+`dashboard.conf` has a `server =` key — the example config ships with it
+commented out, and the app computes that flag at start. Fixed with
+`server = local` (the fetch script now ignores a base that is not an http URL)
+and the title switches to `AI usage & reading`.
+
+AI usage comes from CodexBar on the Mac. `scripts/ai-usage-endpoint.py` serves
+`/usage` on port 8787 with a token from `~/.config/inkwell/ai-usage-token`,
+runs `codexbar usage --format json` at most once a minute, and answers with the
+label/value rows the Dashboard wants. It runs as the LaunchAgent
+`app.jellydn.inkwell-ai-usage`, so a reboot does not stop it; a LaunchAgent has
+no Homebrew in `PATH`, so the script falls back to `/opt/homebrew/bin/codexbar`.
+The device asks for it from `dashboard-fetch` with a short timeout and appends
+the rows above the reading lines; when the Mac is asleep the section falls back
+to `Reading & to-do`.
+
+The running Dashboard had to be reopened to read the new config — it loads
+`dashboard.conf` once, at start.

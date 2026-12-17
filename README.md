@@ -24,6 +24,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Library server  | [BookOrbit on the Mac](docs/bookorbit.md)                              |
 | Apple Books     | [Syncing Apple Books in](docs/apple-books-sync.md)                     |
 | Catalogue app   | [Browsing BookOrbit on the Kindle](docs/library-app.md)                |
+| Dashboard       | [Weather, calendar, reading, to-do and AI usage](docs/dashboard.md)    |
 | Experiments     | [Reader comparison](experiments/reader-comparison.md)                  |
 | Resources       | [Links and upstream issues](resources/links.md)                        |
 | Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) |
@@ -35,6 +36,8 @@ froze, and why. Two custom pieces are kept here in full:
 
 - `scripts/todo.c` - a Todo app for Inkwell's launcher, built against Inkwell's own UI headers.
 - `scripts/dashboard-reading-stats.patch` - a patch for `dashboard-fetch` that shows the last book, progress and open todo items on the Dashboard.
+- `scripts/dashboard-ai-usage.patch` - shows that section even without a server (`server = local`) and adds AI usage from CodexBar.
+- `scripts/ai-usage-endpoint.py` - serves CodexBar's numbers to the Dashboard from the Mac.
 - `scripts/sync-apple-books.sh` - repacks DRM-free Apple Books (which Apple stores as unpacked EPUB folders) and copies them into BookOrbit and onto the Kindle.
 - `scripts/library.c` - a Library app that lists the BookOrbit OPDS feed on the Kindle and downloads a book straight into Books.
 - `configs/` - example launcher list and Dashboard configuration.
@@ -44,7 +47,7 @@ froze, and why. Two custom pieces are kept here in full:
 - [x] Document the device, boot model and SSH access.
 - [x] Customise the launcher, fonts and Books reading CSS.
 - [x] Build a custom app with Inkwell's UI library.
-- [x] Dashboard with weather, calendar and reading stats.
+- [x] Dashboard with weather, calendar, reading stats, to-do and AI usage.
 - [x] Back up every book from the Kindle into BookOrbit.
 - [x] Sync DRM-free Apple Books into BookOrbit and onto the Kindle.
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
