@@ -31,8 +31,19 @@ Ideas worth trying in that line:
 Inkwell ships nine TTFs in `/usr/share/fonts/inkwell/`: Inter (UI), Cormorant
 Garamond (display serif), Caveat, JetBrains Mono and DejaVu chess symbols.
 Extra TTFs dropped into that folder work as MuPDF fallback. Added here (all
-OFL): Noto Serif (regular/bold/italic), Bitter (regular/medium/bold) and
-Lexend Deca (regular/medium/bold).
+OFL): Noto Serif (regular/bold/italic), Bitter (regular/medium/bold), Lexend
+Deca (regular/medium/bold), and — kept in [../fonts/](../fonts/) with an
+install script — Literata and Atkinson Hyperlegible Next (regular, italic,
+bold, bold italic, medium, medium italic).
+
+```sh
+SSHPASS='<device password>' scripts/install-fonts.sh
+```
+
+To force a face for every book, add `font-family: Literata, serif !important;`
+to the `body` rule and restart the UI; an EPUB's own embedded font otherwise
+wins. Bookerly is deliberately absent: it ships with Amazon's firmware and
+cannot be redistributed.
 
 But Books prefers fonts embedded in the EPUB. The bigger win is preparing
 the book in Calibre first: embed a screen-friendly serif (Literata, Charter,
