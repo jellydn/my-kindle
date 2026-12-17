@@ -22,7 +22,7 @@ Issues opened from this device:
 - Books (built in) - MuPDF: https://mupdf.com
 - CrossPoint: https://github.com/crosspoint-reader/crosspoint-reader
   - Kindle port: https://github.com/chamnit/crosspoint-kindle
-  - PW4 freeze report: https://github.com/chamnit/crosspoint-kindle/issues/10
+  - PW4 freeze report: https://github.com/chamnit/crosspoint-kindle/issues/10 — v0.3.2 (2026-12-16) removes the power-key grab, logs each input device and adds a 45 s start-up watchdog
 - KOReader: https://github.com/koreader/koreader
 - Verso: https://github.com/ShaderCompilation/Verso
 - ShamsaInk: https://github.com/ardeshirj/shamsaink

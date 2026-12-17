@@ -26,7 +26,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Catalogue app   | [Browsing BookOrbit on the Kindle](docs/library-app.md)                |
 | Experiments     | [Reader comparison](experiments/reader-comparison.md)                  |
 | Resources       | [Links and upstream issues](resources/links.md)                        |
-| Journal         | [First day with Inkwell — 2026-12-16](journal/2026-12-16-first-day.md) |
+| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) |
 
 ## What is in this repo
 
@@ -50,7 +50,8 @@ froze, and why. Two custom pieces are kept here in full:
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK).
 - [ ] Overnight battery test.
-- [ ] Retry the readers that hung after upstream fixes.
+- [ ] Retest CrossPoint v0.3.2 from the stock UI (installed, PW4 fix unconfirmed upstream).
+- [ ] Retry the other readers that hung after upstream fixes.
 - [ ] Send fixes upstream.
 
 ## Notes
