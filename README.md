@@ -50,7 +50,7 @@ froze, and why. Two custom pieces are kept here in full:
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK).
 - [ ] Overnight battery test.
-- [ ] Retest CrossPoint v0.3.2 from the stock UI (installed, PW4 fix unconfirmed upstream).
+- [ ] CrossPoint v0.3.2 still freezes from the stock UI (reported); retest after the next upstream fix.
 - [ ] Retry the other readers that hung after upstream fixes.
 - [ ] Send fixes upstream.
 

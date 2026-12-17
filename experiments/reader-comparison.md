@@ -20,19 +20,32 @@ and expect **powerd/lipc** events (KOReader, ShamsaInk) draw once and then
 hang waiting for input or power events that never arrive under Inkwell.
 
 A related trap: crosspoint-kindle froze when started from **KUAL in the stock
-UI** on this PW4 (the log stops during input setup, right after power-key
-detection, because powerd/Xorg own the devices there). It was reported
-upstream as [chamnit/crosspoint-kindle#10](https://github.com/chamnit/crosspoint-kindle/issues/10).
-Under Inkwell it works.
+UI** on this PW4. Reported upstream as
+[chamnit/crosspoint-kindle#10](https://github.com/chamnit/crosspoint-kindle/issues/10);
+under Inkwell it works.
 
-v0.3.2 (2026-12-16) answers that report: the power-key probe that grabbed the
-input device is gone, the log now names every input device before opening it,
-and the launcher has a 45-second start-up watchdog (`CPK_START_TIMEOUT`) that
-stops CrossPoint and hands the screen back, so a hung start no longer needs a
-40-second power-button reset. It is installed on this PW4 (9.1 MB at
+v0.3.2 (2026-12-16) answered that report: the power-key probe that grabbed the
+input device is gone, the log names every input device before opening it, and
+a 45-second start-up watchdog (`CPK_START_TIMEOUT`) is meant to hand the screen
+back on a hung start. Installed on this PW4 (9.1 MB at
 `/mnt/us/extensions/crosspoint`, plus the "CrossPoint Reader" scriptlet and
-six fonts); the upstream table still marks the PW4 as frozen until someone
-reports a run, so the first stock-UI start is the test.
+six fonts).
+
+Tested it from the stock UI: **still freezes, one stage later.** The input
+stall is gone (power key and touch both found, no grab), but the log stops
+right after `Device: Kindle PaperWhite 4` — inside the settings block, before
+any display work. Both one-time marker files (`.kindle-library-3`,
+`.crosspoint/library.dirty`) were written at the same minute, yet the log line
+that follows them never appeared and `.kindle-defaults-1` never was written:
+the app stops on or right after a write to `/mnt/us`. That is the interesting
+part — `/mnt/us` is a loop-mounted vfat (`/dev/loop0` on `/dev/mmcblk1p10`), and
+the start-up watchdog writes its message to a log on the same filesystem, so a
+stalled write there would also explain why the watchdog never restored the UI
+and a 40-second power-button reset was needed again.
+
+Reported with the log and the narrowing:
+[#10 comment](https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7792275822).
+The upstream table still marks the PW4 as frozen.
 
 ## Practical verdict
 

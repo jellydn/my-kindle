@@ -31,12 +31,21 @@ only honest check.
 
 The PW4 freeze report (issue #10) got an answer: v0.3.2 removes the power-key
 grab that happened during input setup, logs each input device before opening
-it, and adds a 45-second start-up watchdog that returns the screen to the
-Kindle UI instead of leaving it frozen.
+it, and adds a 45-second start-up watchdog that should return the screen to
+the Kindle UI instead of leaving it frozen.
 
-Installed on the device (9.1 MB, plus the Library scriptlet and six fonts).
-The upstream table still marks the PW4 as frozen; that only changes when
-someone reports a real start from the stock UI.
+Installed on the device and tested from the stock UI. Still frozen, one stage
+later: input setup now completes, and the log stops right after
+`Device: Kindle PaperWhite 4`, in the settings block before any display work.
+The app wrote its one-time markers but not the log line after them, so it stops
+on a write to the userstore — a loop-mounted vfat (`/dev/loop0` on
+`/dev/mmcblk1p10`). The watchdog left no message and no screen: it logs to the
+same filesystem and waits by grepping the same file.
+
+Reported with the log:
+[#10 comment](https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7792275822).
+Same binary boots in ~0.3 s under Inkwell, where the Amazon stack is not
+running, so the difference is the environment, not the build.
 
 ## Still open
 
