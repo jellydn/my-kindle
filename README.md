@@ -18,6 +18,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Topic           | Documentation                                                          |
 | --------------- | ---------------------------------------------------------------------- |
 | Getting started | [Device, boot model, SSH](docs/getting-started.md)                     |
+| Jailbreak       | [How the device got here, and where to read up](docs/jailbreak.md)     |
 | Apps            | [Launcher list and custom apps](docs/apps-and-launcher.md)             |
 | Reading         | [Books, fonts and reading CSS](docs/reading-experience.md)             |
 | Connectivity    | [USB, SSH and file transfer](docs/usb-and-ssh.md)                      |

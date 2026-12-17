@@ -10,7 +10,7 @@
 | RAM            | 512 MB (491 MB visible, about 40 MB used by Inkwell itself) |
 | Kernel         | 4.1.15-lab126 (Amazon's)                                    |
 | System         | Inkwell 1.1.0 on Alpine Linux 3.24.2                        |
-| Stock firmware | 5.18.1 (jailbroken)                                         |
+| Stock firmware | [5.18.1, jailbroken with AdBreak](jailbreak.md)              |
 
 ## How Inkwell boots
 

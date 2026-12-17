@@ -1,5 +1,11 @@
 # Links and upstream issues
 
+## Jailbreak (before any of this)
+
+- Wiki: https://kindlemodding.org/ — start at the landing page: https://kindlemodding.org/jailbreaking/index.html
+- Wizard (serial + firmware → the jailbreak for that pair): https://kindlemodding.org/jailbreak-wizard.html
+- Our device's own route, with the ranges checked: [../docs/jailbreak.md](../docs/jailbreak.md)
+
 ## Inkwell (the system on the Kindle)
 
 - Project: https://github.com/pragyaangaur/Inkwell
