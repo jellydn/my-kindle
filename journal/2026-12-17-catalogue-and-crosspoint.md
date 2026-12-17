@@ -102,3 +102,21 @@ to `Reading & to-do`.
 
 The running Dashboard had to be reopened to read the new config — it loads
 `dashboard.conf` once, at start.
+
+## Screenshots without a screenshot button
+
+Inkwell has no capture command, but the framebuffer is just a file. Over SSH:
+
+```sh
+ssh root@kindle 'dd if=/dev/fb0 bs=1088 count=1448 2>/dev/null | gzip -1' > fb.gz
+gzip -dc fb.gz > fb.raw
+magick -size 1088x1448 -depth 8 gray:fb.raw -crop 1072x1448+0+0 +repage -rotate -90 screen.png
+```
+
+The panel is 1088x1448 but only 1072 px are visible, so the dump is cropped
+before anything else. Each app draws in its own orientation — the home screen
+is portrait and needs no rotation, the Dashboard is landscape and needs -90 —
+so a dump that looks like scrambled noise usually just has the wrong rotation.
+The read fails silently after standby: the buffer comes back blank, which is
+why the same command worked at 16:57 and produced an empty file at 16:56 after
+the device had slept.
