@@ -45,4 +45,5 @@ Issues opened from this device:
 
 - my-xteink: https://github.com/jellydn/my-xteink
 - my-ai-tools: https://github.com/jellydn/my-ai-tools
-- PR with the X4C/PW4 comparison: https://github.com/jellydn/my-xteink/pull/1
+- X4C/PW4 comparison (merged): https://github.com/jellydn/my-xteink/blob/main/experiments/device-comparison.md
+- Kindle candidates in that repo: https://github.com/jellydn/my-xteink/blob/main/resources/kindle-firmware.md
