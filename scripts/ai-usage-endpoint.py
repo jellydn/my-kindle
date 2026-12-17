@@ -39,7 +39,7 @@ WANTED = [
 ]
 
 _lock = threading.Lock()
-_cache = {"at": 0.0, "payload": None}
+_cache = {"at": 0.0, "payload": None, "refreshing": False}
 
 
 def codexbar_rows(now):
@@ -77,15 +77,52 @@ def codexbar_rows(now):
     return rows
 
 
-def payload(force=False):
-    now = time.time()
+def refresh():
+    """Runs CodexBar once, outside the lock; a slow call must not stall readers."""
+    try:
+        rows = codexbar_rows(time.time())
+    except Exception:
+        rows = []
     with _lock:
-        if not force and _cache["payload"] and now - _cache["at"] < CACHE_SECONDS:
-            return _cache["payload"]
-        rows = codexbar_rows(now)
-        body = {"title": "AI usage", "lines": rows}
-        _cache.update(at=now, payload=body)
-        return body
+        if rows or not _cache["payload"]:
+            _cache.update(at=time.time(), payload={"title": "AI usage", "lines": rows})
+        _cache["refreshing"] = False
+
+
+def stale():
+    with _lock:
+        return _cache["payload"] is None or time.time() - _cache["at"] >= CACHE_SECONDS
+
+
+def payload(force=False):
+    """Answers at once from the cache; a stale cache is refreshed in the
+    background, so a slow CodexBar run cannot make the Kindle wait."""
+    if force:
+        with _lock:
+            _cache["refreshing"] = True
+        refresh()
+        with _lock:
+            return _cache["payload"] or {"title": "AI usage", "lines": []}
+    with _lock:
+        cached = _cache["payload"]
+        refresh_needed = _cache["payload"] is None or time.time() - _cache["at"] >= CACHE_SECONDS
+        if refresh_needed and not _cache["refreshing"]:
+            _cache["refreshing"] = True
+            start = True
+        else:
+            start = False
+    if start:
+        threading.Thread(target=refresh, daemon=True).start()
+    if cached is None:
+        # Nothing yet: the first caller waits once, then the cache is warm.
+        deadline = time.time() + 30
+        while time.time() < deadline:
+            with _lock:
+                if _cache["payload"] is not None:
+                    return _cache["payload"]
+            time.sleep(0.2)
+        return {"title": "AI usage", "lines": []}
+    return cached
 
 
 class Handler(BaseHTTPRequestHandler):

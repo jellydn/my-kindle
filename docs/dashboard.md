@@ -1,5 +1,7 @@
 # Dashboard
 
+![Dashboard: weather, calendar, AI usage, reading and to-do](images/dashboard.png)
+
 The Dashboard app shows the weather, the next days, the calendar events, and a
 section of labelled lines. The app draws the lines only when
 `dashboard.conf` has a `server =` entry; `dashboard-fetch` fills them.

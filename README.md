@@ -31,6 +31,9 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 
 ## What is in this repo
 
+![Inkwell home screen](docs/images/home.png)
+![Dashboard with weather, calendar, AI usage, reading and to-do](docs/images/dashboard.png)
+
 Notes and small pieces of code from actually using the device: what worked, what
 froze, and why. Two custom pieces are kept here in full:
 
