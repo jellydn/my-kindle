@@ -1,5 +1,17 @@
 --- a/src/rootfs/usr/local/bin/dashboard-fetch
 +++ b/src/rootfs/usr/local/bin/dashboard-fetch
+@@ -83,9 +83,9 @@
+     return re.sub(r"[\t\r\n]+", " ", str(s if s is not None else "")).strip()
+ 
+ 
+-def get(url, headers=None, data=None):
++def get(url, headers=None, data=None, timeout=TIMEOUT):
+     req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
+-    with urllib.request.urlopen(req, timeout=TIMEOUT) as r:
++    with urllib.request.urlopen(req, timeout=timeout) as r:
+         return r.read()
+ 
+ 
 @@ -327,7 +327,9 @@
  
  def server(conf, out):
@@ -25,7 +37,7 @@
 +        return []
 +    try:
 +        headers = {"X-Inkwell-Token": conf.get("ai_usage_token", "")}
-+        data = json.loads(get(url, headers))
++        data = json.loads(get(url, headers, timeout=6))
 +    except Exception:
 +        return []
 +    rows = []
