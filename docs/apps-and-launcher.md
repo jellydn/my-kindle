@@ -120,3 +120,10 @@ exec ./launch.sh
 
 Results of those trials are in
 [../experiments/reader-comparison.md](../experiments/reader-comparison.md).
+
+A wrapper is not enough for **Verso**: its launcher checks
+`lipc-get-prop com.lab126.powerd state` first, and that binary does not exist
+in the Alpine root, so it exits as if the Kindle were asleep (even through the
+`kindle` chroot it pauses and restores an Amazon UI that is not running under
+Inkwell). Question filed upstream:
+[ShaderCompilation/Verso#102](https://github.com/ShaderCompilation/Verso/issues/102).

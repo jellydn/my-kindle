@@ -47,7 +47,21 @@ Reported with the log:
 Same binary boots in ~0.3 s under Inkwell, where the Amazon stack is not
 running, so the difference is the environment, not the build.
 
+## Verso under Inkwell
+
+Verso reads well from the stock UI, but it will not launch under Inkwell. Its
+launcher begins with a `powerd` check that needs `lipc-get-prop`, a stock-root
+binary that Inkwell's Alpine root does not have, so it reads the state as empty
+("the Kindle isn't awake") and exits before starting the reader. The rest of
+the launcher also assumes the Amazon framework is there to pause and restore.
+
+Asked upstream whether a replacement home screen is in scope, and offered a
+launcher patch that skips the check when `lipc-get-prop` is missing:
+[ShaderCompilation/Verso#102](https://github.com/ShaderCompilation/Verso/issues/102).
+Nothing to test on the device until they answer.
+
 ## Still open
 
 - The visual check of the home screen and clock after the timezone change.
 - The Books line-height/paragraph-spacing verdict, from reading a real book.
+- Verso's answer on Inkwell support.

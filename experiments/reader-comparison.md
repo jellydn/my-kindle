@@ -3,14 +3,14 @@
 All readers were tried on the same PW4 with Inkwell running. None of these is
 a recommendation to replace Books; the point is which ones can even run.
 
-| Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                       |
-| ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
-| **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode |
-| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher; v0.3.2 targets the PW4 start-up freeze | Works under Inkwell, confirmed interactively. Stock-UI start untested on v0.3.2, see below                   |
-| **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung  |
-| **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log                                                  |
-| **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Installed, not validated                                       | PW4 is "reported working" upstream. Files are on the userstore; not yet tested under Inkwell                 |
-| **AnkINK**                         | Anki review client                                                     | No                                                             | Draws through Amazon's Mesquite browser, which only exists in the stock UI. Installed for stock-UI use       |
+| Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                                            |
+| ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
+| **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode                      |
+| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher; v0.3.2 targets the PW4 start-up freeze | Works under Inkwell, confirmed interactively. Stock-UI start untested on v0.3.2, see below                                        |
+| **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung                       |
+| **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log                                                                       |
+| **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
+| **AnkINK**                         | Anki review client                                                     | No                                                             | Draws through Amazon's Mesquite browser, which only exists in the stock UI. Installed for stock-UI use                            |
 
 ## The lesson
 
@@ -47,11 +47,39 @@ Reported with the log and the narrowing:
 [#10 comment](https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7792275822).
 The upstream table still marks the PW4 as frozen.
 
+## Verso: the stock UI only
+
+Verso 0.6.2 is the best reader tried from the stock UI: dictionaries,
+highlights, good typography, and it launches like a book from the library.
+
+It cannot start under Inkwell. Its launcher (`/mnt/us/verso/verso.sh`) treats
+the Amazon framework as part of itself: it pauses `awesome` and `pillow`,
+stops the `statusbar` job, saves the visible framebuffer and restores it on
+exit, and the reader waits on `lipc-wait-event com.lab126.powerd` for sleep and
+wake. Its first check already fails outside the stock root:
+
+```sh
+POWER_STATE="$(lipc-get-prop com.lab126.powerd state 2>/dev/null)"
+if [ "${POWER_STATE}" != "active" ]; then
+    log "the Kindle isn't awake (power state: ${POWER_STATE}); not starting"
+    exit 1
+fi
+```
+
+`lipc-get-prop` is a stock-root binary and Inkwell's Alpine root has none, so
+`POWER_STATE` comes back empty and the launcher reads that as "asleep" and
+exits. Past that line it would pause and later restore an Amazon UI that is
+not running, so the awake check is a symptom, not the only gap.
+
+Asked upstream whether a replacement home screen is in scope, and offered the
+launcher patch that skips the check when `lipc-get-prop` is missing:
+[ShaderCompilation/Verso#102](https://github.com/ShaderCompilation/Verso/issues/102).
+
 ## Practical verdict
 
 - For daily reading: **Books**, with prepared EPUBs and the CSS tweaks in
   [../docs/reading-experience.md](../docs/reading-experience.md).
-- For dictionaries/highlights once it runs: **Verso** is the most complete
-  candidate already on the device.
+- For dictionaries/highlights: **Verso**, started from the stock UI (it is the
+  most complete reader on the device, but Inkwell cannot launch it).
 - CrossPoint was removed after comparing: good engine, but no advantage over
   MuPDF for this use.

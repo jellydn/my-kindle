@@ -26,6 +26,7 @@ Issues opened from this device:
   - v0.3.2 test (still frozen, one stage later): https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7792275822
 - KOReader: https://github.com/koreader/koreader
 - Verso: https://github.com/ShaderCompilation/Verso
+  - Inkwell / replacement-home support question: https://github.com/ShaderCompilation/Verso/issues/102
 - ShamsaInk: https://github.com/ardeshirj/shamsaink
 - AnkINK: https://github.com/nimamox/AnkINK
 
