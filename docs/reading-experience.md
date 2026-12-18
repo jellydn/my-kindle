@@ -1,5 +1,10 @@
 # Reading experience (Books)
 
+Five open Inkwell PRs, made from this device, add what Books lacked: fewer
+ghosts, text settings, landscape, a dictionary and highlights. They are not
+merged yet; [upstream-builds.md](upstream-builds.md) shows how to install them
+and go back. The sections below say what each one changes.
+
 ## How Books renders
 
 Inkwell's `Books` and `arXiv` apps render through MuPDF (1.27.2 on this
@@ -26,7 +31,39 @@ Ideas worth trying in that line:
 - `hyphens: none`, if the hyphenation dictionaries look odd;
 - a narrower body (`margin: 0.4em 1em`) for shorter lines.
 
-## Fonts
+## Text settings with #17
+
+[pragyaangaur/inkwell#17](https://github.com/pragyaangaur/inkwell/pull/17)
+(issue [#9](https://github.com/pragyaangaur/inkwell/issues/9)) adds **Aa** to
+the Books reading menu. It replaces the hand edits to `render.js` below:
+
+| Setting      | Choices                                                       | Applies to            |
+| ------------ | ------------------------------------------------------------- | --------------------- |
+| Font size    | the 8 sizes of A− / A+                                        | books that reflow     |
+| Font         | Book's own, Serif, Inter, and every family in `/mnt/us/fonts` | books that reflow     |
+| Line spacing | Book's own, 1.2, 1.4, 1.6, 1.8                                | books that reflow     |
+| Margins      | Narrow, Normal, Wide                                          | books that reflow     |
+| Weight       | Normal, Dark (γ 1.4), Darker (γ 1.8)                          | everything but comics |
+| Page flash   | Default (from `display.conf`), every 1 to 16 pages            | every book            |
+
+- The settings are the same for every book and live in
+  `linux/reader/settings.txt`. The defaults add no CSS.
+- Fonts come from `fonts/` on the Kindle's drive, the stock reader's folder:
+  one subfolder per family, such as `fonts/EB Garamond/`. Variable fonts such
+  as `Literata[opsz,wght].ttf` work. The first device test found none of the
+  six families there, because they used that layout; the PR now reads it.
+- A new font, spacing or margin reopens the book (about 10 s on the PW4);
+  the place keeps its fraction of the book.
+- Weight is a curve applied as the page is drawn, so it needs no new layout.
+  Darker started at γ 2.5, which the owner found too heavy on the panel.
+- A tap on the page number flashes the screen at once. It used to turn the
+  page.
+
+With #17 installed, `scripts/install-fonts.sh` and `scripts/set-reading-font.sh`
+are not needed: copy the fonts into `fonts/` and pick one under Aa. Installing
+the build replaces `render.js`, which removes the `set-reading-font.sh` edit.
+
+## Fonts (without #17)
 
 Inkwell ships nine TTFs in `/usr/share/fonts/inkwell/`: Inter (UI), Cormorant
 Garamond (display serif), Caveat, JetBrains Mono and DejaVu chess symbols.
@@ -75,32 +112,47 @@ Bitter), strip publisher margins, fix broken metadata.
 
 ## Refresh behaviour
 
-Measured by the Inkwell project on this class of hardware:
-
-| Waveform    | Time   | Used for                            |
-| ----------- | ------ | ----------------------------------- |
-| A2          | 190 ms | black and white only: typing, games |
-| DU          | 380 ms | fast page updates                   |
-| GC16 / GL16 | 660 ms | page changes with grey              |
-
 A full flash runs every 6th page on the PW4 (8th on the PW3) to clear
-ghosting. This is compiled into each app, not a setting; the ghosting report
-is upstream issue [#8](https://github.com/pragyaangaur/inkwell/issues/8).
+ghosting. On a released build, most screen updates skip that count, which is
+why ghosts build up (issue [#8](https://github.com/pragyaangaur/inkwell/issues/8)).
+[#16](https://github.com/pragyaangaur/inkwell/pull/16) fixes the count, makes
+the interval a setting in `linux/display.conf`, and flashes on a tap on the
+home clock. Details and the waveform timings: [eink-refresh.md](eink-refresh.md).
 
-## What is missing in Books
+## Landscape, dictionary and highlights
 
-- Landscape reading. `books.c` lays out every page at the fixed `W x VIEW_H`
-  and blits the PGM straight to the framebuffer, and `eink.h` pins the PW4
-  panel at `rotate = 3`. Some books (wide tables, illustrations) would read
-  better sideways. Requested upstream as
-  [pragyaangaur/Inkwell#15](https://github.com/pragyaangaur/inkwell/issues/15);
-  it needs both a swapped layout size and a transposed blit, not just a panel
-  rotation.
-- Dictionary and word lookup: upstream issue [#12](https://github.com/pragyaangaur/inkwell/issues/12).
-- Highlights, notes and comments: upstream issue [#13](https://github.com/pragyaangaur/inkwell/issues/13).
-- A device passcode: upstream issue [#11](https://github.com/pragyaangaur/inkwell/issues/11).
+**Landscape** ([#18](https://github.com/pragyaangaur/inkwell/pull/18), issue
+[#15](https://github.com/pragyaangaur/inkwell/issues/15)). Aa has an
+Orientation row: Upright, Turned right or Turned left, kept per book. `eink.h`
+gets a turned-screen layer: the app draws on a canvas lying down, and
+`refresh()` copies each rectangle onto the panel a quarter turn round, so the
+panel's own `rotate = 3` stays. Touches are turned the same way. On the PW4,
+Atomic Habits went from 10 of 291 upright to 12 of 349 turned right, and
+taps landed in the right zones. Not yet checked: sleep and wake while turned,
+and a PDF or comic turned.
 
-Until those exist, the alternatives are KOReader, Verso or CrossPoint, which
+**Dictionary** ([#19](https://github.com/pragyaangaur/inkwell/pull/19), issue
+[#12](https://github.com/pragyaangaur/inkwell/issues/12)). Hold a word for
+500 ms and its entry opens in a card. Books reads StarDict dictionaries from
+`documents/dictionaries` and KOReader's `koreader/data/dict`. With none, the
+card's **Download** fetches WordNet (10 MB, SHA-256 checked). The Kindle's own
+`.azw` dictionaries cannot be read. On the PW4 the download took about 10 s
+and a hold on "Japanese" then showed its entry.
+
+**Highlights and notes** ([#20](https://github.com/pragyaangaur/inkwell/pull/20),
+issue [#13](https://github.com/pragyaangaur/inkwell/issues/13)). Hold a word,
+then drag, and a bar offers Highlight, Note and Look up. **Highlights** in the
+reading menu lists the book's passages, and its first row exports every book's
+highlights to `documents/Inkwell Clippings.txt` in the format of the stock
+`My Clippings.txt`. Highlights are kept in `linux/reader/<id>.notes` and found
+again by their words after a font or orientation change. The device test
+found that Go to missed a passage 5 pages from its estimate in a 1041-page
+book; the PR now searches 2 pages plus 1% of the book.
+
+Still missing: a device passcode, upstream issue
+[#11](https://github.com/pragyaangaur/inkwell/issues/11).
+
+Before these PRs, the alternatives were KOReader, Verso or CrossPoint, which
 all have some of them; see
 [../experiments/reader-comparison.md](../experiments/reader-comparison.md).
 Verso is the one already installed that has dictionaries, highlights and
