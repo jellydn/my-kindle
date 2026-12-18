@@ -1,0 +1,69 @@
+--- /tmp/crosspoint.sh.before	2026-12-18 10:39:28.726554288 +0800
++++ /Volumes/Kindle/extensions/crosspoint/bin/crosspoint.sh	2026-12-18 10:39:28.000000000 +0800
+@@ -144,6 +144,13 @@
+     # Kindle UI paused.
+     trap '' INT TERM HUP
+     trap - EXIT
++    # Resuming the framework needs no filesystem and no LIPC call: do it
++    # before anything else, so a later stall cannot leave the user looking
++    # at CrossPoint's last frame (PW4 exit freeze, issue #10).
++    echo "$(date +%H:%M:%S) cleanup: resume framework" >>/tmp/crosspoint-cleanup.log 2>/dev/null
++    [ -n "$AWESOME_PID" ] && kill -CONT "$AWESOME_PID" 2>/dev/null
++    [ -n "$CVM_PID" ] && kill -CONT "$CVM_PID" 2>/dev/null
++    echo "$(date +%H:%M:%S) cleanup: framework resumed" >>/tmp/crosspoint-cleanup.log 2>/dev/null
+     # Give the Kindle UI back first and write to the log (on /mnt/us) only
+     # afterwards: if writes to /mnt/us hang (issue #10, Paperwhite 4), a log
+     # line here would keep the Kindle UI paused.
+@@ -163,12 +170,14 @@
+     fi
+     # The light is shared: the Kindle keeps the level CrossPoint left.
+     [ -n "$STATUSBAR_STOPPED" ] && start statusbar >/dev/null 2>&1
+-    [ -n "$AWESOME_PID" ] && kill -CONT "$AWESOME_PID" 2>/dev/null
++    echo "$(date +%H:%M:%S) cleanup: statusbar/lipc" >>/tmp/crosspoint-cleanup.log 2>/dev/null
+     lipc-set-prop com.lab126.pillow disableEnablePillow enable 2>/dev/null
+-    [ -n "$CVM_PID" ] && kill -CONT "$CVM_PID" 2>/dev/null
++    echo "$(date +%H:%M:%S) cleanup: home" >>/tmp/crosspoint-cleanup.log 2>/dev/null
+     # Make the Kindle UI repaint the whole screen over our last frame.
+     sleep 1
+     lipc-set-prop com.lab126.appmgrd start app://com.lab126.booklet.home 2>/dev/null
++    echo "$(date +%H:%M:%S) cleanup: done" >>/tmp/crosspoint-cleanup.log 2>/dev/null
++    cp /tmp/crosspoint-cleanup.log "$DATA_DIR/cleanup.log" 2>/dev/null
+     echo "== cleanup"
+     [ -n "$CPK_WIFI_WAS_TURNED_OFF" ] && [ -n "$OLD_WIFI" ] && echo "Wi-Fi radio restored ($OLD_WIFI)"
+     # Start-up lines CrossPoint never moved to this log (no first frame).
+@@ -393,6 +402,35 @@
+     echo "lipc-wait-event not found: no powerd watcher"
+ fi
+ 
++# Exit watchdog (PW4, issue #10): the app can stop in its own exit path
++# after logging "exit requested from the menu", leaving the launcher stuck
++# in wait() and the paused Kindle UI on screen. If it is still alive 20 s
++# after that line, capture where its threads are into /tmp, kill it and let
++# the cleanup trap restore the UI. The log line is the only /mnt/us read.
++if [ -n "$APP_PID" ]; then
++    (
++        exit_n=0
++        while kill -0 "$APP_PID" 2>/dev/null; do
++            if grep -q 'exit requested from the menu' "$LOG" 2>/dev/null; then
++                exit_n=$((exit_n + 1))
++                [ "$exit_n" -ge 20 ] && break
++            fi
++            sleep 1
++        done
++        if kill -0 "$APP_PID" 2>/dev/null && [ "$exit_n" -ge 20 ]; then
++            {
++                echo "== exit watchdog: app still alive 20 s after exit request"
++                for t in /proc/"$APP_PID"/task/*; do
++                    [ -d "$t" ] || continue
++                    echo "-- thread ${t##*/} $(cat "$t/comm" 2>/dev/null): $(grep '^State' "$t/status" 2>/dev/null) wchan=$(cat "$t/wchan" 2>/dev/null)"
++                    cat "$t/stack" 2>/dev/null
++                done
++            } >/tmp/crosspoint-exit-watchdog.txt 2>&1
++            kill -KILL "$APP_PID" 2>/dev/null
++        fi
++    ) &
++fi
++
+ wait "$APP_PID"
+ STATUS=$?
+ APP_PID=""

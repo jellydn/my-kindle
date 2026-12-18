@@ -11,7 +11,7 @@ KOReader and ShamsaInk were removed on 2026-12-17; tarballs are in
 | Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                                            |
 | ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode                      |
-| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s), and from **build 1df1b8d (2026-12-17) it also starts from KUAL in the stock UI** — the start-up freeze is fixed |
+| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s), and from **build 1df1b8d (2026-12-17) it also starts from KUAL in the stock UI**. Quitting back to the stock UI still freezes; see below |
 | **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung; removed 2026-12-17   |
 | **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log; removed 2026-12-17                                                   |
 | **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
@@ -61,8 +61,23 @@ launcher moves itself out of a cgroup freezer before starting the app — the
 maintainer's theory for why the stops were always ~0.3 s in.
 
 Installed the same way (extension, scriptlet, probe scriptlet) and **it runs
-from the stock UI**. The upstream test table still marks the PW4 as frozen; a
-report with the new log is the next step.
+from the stock UI**. The start-up freeze is gone.
+
+**A second freeze remains on exit.** The 2026-12-18 session ran for about three
+minutes (settings screens and the Home menu; no book was opened). The log ends
+at `exit requested from the menu`: the app never printed `bye`, the launcher
+never printed `CrossPoint exited normally`, and the cleanup trap never wrote
+`== cleanup`. The stock UI stayed paused, so the old CrossPoint frame remained
+on screen. That is the same pattern as the original start-up freeze — a stop in
+the exit path, then no UI restore — but at a different point.
+
+`scripts/crosspoint-exit-watchdog.patch` patches the launcher for the next test:
+it resumes awesome and cvm with signals as the *first* cleanup step (before any
+lipc or upstart call), traces each step in `/tmp/crosspoint-cleanup.log`, and
+kills the app 20 s after the exit request if `wait()` has not returned, saving
+its thread states to `/tmp/crosspoint-exit-watchdog.txt`. The patch is installed
+on the device; a retest will say whether the app hang is in the firmware's exit
+save or in a `/mnt/us` write.
 
 ## Verso: the stock UI only
 
