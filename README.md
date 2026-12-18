@@ -23,6 +23,8 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Apps            | [Launcher list and custom apps](docs/apps-and-launcher.md)             |
 | Reading         | [Books, fonts and reading CSS](docs/reading-experience.md)             |
 | Comics          | [CBZ, Panels mode and panel detection](docs/comics.md)                |
+| E-ink refresh   | [Why ghosting built up, and the fix](docs/eink-refresh.md)             |
+| Upstream builds | [Install an Inkwell PR build, and go back](docs/upstream-builds.md)    |
 | Connectivity    | [USB, SSH and file transfer](docs/usb-and-ssh.md)                      |
 | Library server  | [BookOrbit on the Mac](docs/bookorbit.md)                              |
 | Apple Books     | [Syncing Apple Books in](docs/apple-books-sync.md)                     |
@@ -31,7 +33,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Battery         | [Why it drained overnight, and how to read the log](docs/battery.md)   |
 | Experiments     | [Reader comparison](experiments/reader-comparison.md)                  |
 | Resources       | [Links and upstream issues](resources/links.md)                        |
-| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) · [CrossPoint exit watchdog — 2026-12-19](journal/2026-12-19-crosspoint-exit-watchdog.md) |
+| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) · [Upstream stack — 2026-12-18](journal/2026-12-18-upstream-stack.md) · [CrossPoint exit watchdog — 2026-12-19](journal/2026-12-19-crosspoint-exit-watchdog.md) |
 
 ## What is in this repo
 
@@ -51,7 +53,8 @@ froze, and why. The custom pieces are kept here in full:
 - `scripts/dashboard-ai-usage.patch` - shows that section even without a server (`server = local`) and adds AI usage from CodexBar.
 - `scripts/ai-usage-endpoint.py` - serves CodexBar's numbers to the Dashboard from the Mac.
 - `scripts/install-fonts.sh` - installs the OFL reading faces into Inkwell's font folder.
-- `scripts/set-reading-font.sh` - makes Books actually use Literata (MuPDF needs an explicit `@font-face`, it does not scan the font folder).
+- `scripts/set-reading-font.sh` - makes Books actually use Literata (MuPDF needs an explicit `@font-face`, it does not scan the font folder). Only needed without [Inkwell#17](https://github.com/pragyaangaur/inkwell/pull/17), which adds a font setting.
+- `scripts/inkwell-build.sh` - installs the apps of an Inkwell branch build or release over SSH, with a backup on the Kindle that `restore` puts back.
 - `scripts/sync-apple-books.sh` - repacks DRM-free Apple Books (which Apple stores as unpacked EPUB folders) and copies them into BookOrbit and onto the Kindle.
 - `scripts/library.c` - a Library app that lists the BookOrbit OPDS feed on the Kindle and downloads a book straight into Books.
 - `configs/` - example launcher list and Dashboard configuration.
@@ -69,8 +72,12 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Overnight battery test. The SSH wake flag kept the Kindle up all night (1–1.8%/h); it now suspends after 2 hours (Inkwell #31), and a suspended night measured 0.55%/h.
 - [ ] CrossPoint starts from the stock UI, but an exit can hang: on build ea8b0f5 the exit watchdog gives the UI back after 15 s, yet CrossPoint keeps running until a reboot (reported upstream as #10).
 - [ ] Verso under Inkwell waits on upstream (ShaderCompilation/Verso#102).
-- [ ] Landscape reading in Books waits on upstream (pragyaangaur/Inkwell#15).
-- [ ] Send fixes upstream.
+- [ ] Landscape reading in Books: PR [#18](https://github.com/pragyaangaur/inkwell/pull/18) for #15, tested on the PW4; sleep and wake while turned still to check.
+- [x] Send fixes upstream: five stacked PRs, each tested on the PW4 ([device results](docs/upstream-builds.md#the-open-prs)).
+  - [ ] Ghosting: [#16](https://github.com/pragyaangaur/inkwell/pull/16) for #8, waiting for review.
+  - [ ] Text settings (fonts, spacing, margins, weight, page flash): [#17](https://github.com/pragyaangaur/inkwell/pull/17) for #9, waiting for review.
+  - [ ] Dictionary lookup: [#19](https://github.com/pragyaangaur/inkwell/pull/19) for #12, waiting for review.
+  - [ ] Highlights and notes: [#20](https://github.com/pragyaangaur/inkwell/pull/20) for #13, waiting for review.
 
 ## Notes
 

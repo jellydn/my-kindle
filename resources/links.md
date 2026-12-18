@@ -22,6 +22,17 @@ Issues opened from this device:
 | [#12](https://github.com/pragyaangaur/inkwell/issues/12) | Dictionary and word lookup in Books                    |
 | [#13](https://github.com/pragyaangaur/inkwell/issues/13) | Highlights, notes and comments in Books                |
 | [#14](https://github.com/pragyaangaur/inkwell/issues/14) | Plans for a library server like BookOrbit (OPDS, sync) |
+| [#15](https://github.com/pragyaangaur/inkwell/issues/15) | Landscape reading in Books                             |
+
+Pull requests from this device (stacked, from [jellydn/inkwell](https://github.com/jellydn/inkwell); merge from #16 down). Device test results are in [../docs/upstream-builds.md](../docs/upstream-builds.md#the-open-prs).
+
+| PR                                                     | Fixes | Topic                                                    |
+| ------------------------------------------------------ | ----- | -------------------------------------------------------- |
+| [#16](https://github.com/pragyaangaur/inkwell/pull/16) | #8    | Count every refresh, configurable interval, manual flash |
+| [#17](https://github.com/pragyaangaur/inkwell/pull/17) | #9    | Text and display settings (Aa page)                      |
+| [#18](https://github.com/pragyaangaur/inkwell/pull/18) | #15   | Landscape reading                                        |
+| [#19](https://github.com/pragyaangaur/inkwell/pull/19) | #12   | Dictionary lookup (StarDict)                             |
+| [#20](https://github.com/pragyaangaur/inkwell/pull/20) | #13   | Highlights and notes                                     |
 
 ## Readers
 
