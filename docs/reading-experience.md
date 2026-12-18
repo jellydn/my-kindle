@@ -97,7 +97,9 @@ Until those exist, the alternatives are KOReader, Verso or CrossPoint, which
 all have some of them; see
 [../experiments/reader-comparison.md](../experiments/reader-comparison.md).
 Verso is the one already installed that has dictionaries, highlights and
-notes.
+notes, and on 2026-12-18 the device owner called it the best reading experience
+of all the readers tried here. It needs the stock UI; this page is about the
+Inkwell-native alternative.
 
 ## Dashboard reading stats
 

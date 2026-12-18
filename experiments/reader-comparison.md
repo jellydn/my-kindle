@@ -14,7 +14,7 @@ KOReader and ShamsaInk were removed on 2026-12-17; tarballs are in
 | **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s). **Build 1df1b8d starts from KUAL in the stock UI and quits back to it** (2026-12-18); an earlier exit freeze was not reproduced; see below |
 | **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung; removed 2026-12-17   |
 | **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log; removed 2026-12-17                                                   |
-| **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
+| **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). **Owner's pick for the best reading experience overall** (2026-12-18). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
 | **AnkINK**                         | Anki review client                                                     | No                                                             | Draws through Amazon's Mesquite browser, which only exists in the stock UI. Installed for stock-UI use                            |
 
 ## The lesson
@@ -104,6 +104,10 @@ Goodix touch on `/dev/input/event2` and the power key on `/dev/input/event0`.
 
 Verso 0.6.2 is the best reader tried from the stock UI: dictionaries,
 highlights, good typography, and it launches like a book from the library.
+On 2026-12-18 the device owner judged it **the best reading experience of all
+the readers tried here**, including Inkwell's own Books. That is a judgement
+about reading, not about convenience: Verso still needs the stock UI, while
+Books is the one that starts under Inkwell and has the CSS work in this repo.
 
 It cannot start under Inkwell. Its launcher (`/mnt/us/verso/verso.sh`) treats
 the Amazon framework as part of itself: it pauses `awesome` and `pillow`,
@@ -130,9 +134,12 @@ launcher patch that skips the check when `lipc-get-prop` is missing:
 
 ## Practical verdict
 
-- For daily reading: **Books**, with prepared EPUBs and the CSS tweaks in
-  [../docs/reading-experience.md](../docs/reading-experience.md).
-- For dictionaries/highlights: **Verso**, started from the stock UI (it is the
-  most complete reader on the device, but Inkwell cannot launch it).
-- CrossPoint was removed after comparing: good engine, but no advantage over
-  MuPDF for this use.
+- For the best reading experience: **Verso**, started from the stock UI — the
+  device owner's judgement on 2026-12-18. It has dictionaries, highlights and
+  good typography, but Inkwell cannot launch it yet
+  ([ShaderCompilation/Verso#102](https://github.com/ShaderCompilation/Verso/issues/102)).
+- For reading inside Inkwell: **Books**, with prepared EPUBs and the CSS tweaks
+  in [../docs/reading-experience.md](../docs/reading-experience.md). MuPDF
+  here needs an explicit `@font-face`; Literata is now active.
+- CrossPoint is installed again as build `1df1b8d` and works from the stock UI,
+  but it offers no advantage over Books or Verso for daily reading.

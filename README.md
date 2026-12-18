@@ -11,6 +11,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 - Device: Kindle Paperwhite 4 (10th gen, 2018), 32 GB, i.MX6 SoloLite Lite.
 - System: Inkwell 1.1.0 on Alpine Linux 3.24.2, kernel 4.1.15-lab126.
 - Host: macOS, talking to the Kindle over Wi-Fi SSH and the USB network link.
+- Preferred reader: Verso (stock UI) by the owner's judgement; Books is the Inkwell-native option.
 - Library server: BookOrbit (Docker) on the Mac, serving `~/Books`.
 
 ## Knowledge base
