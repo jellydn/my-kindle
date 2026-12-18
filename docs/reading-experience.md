@@ -57,6 +57,11 @@ margins, line height and paragraph spacing. It backs `render.js` up to
 /usr/local/share/inkwell/render.js`. Reopen the book to pick the change up —
 `mutool run` reads `render.js` when the render helper starts.
 
+On 2026-12-18 the alternative layout (1.25 line height, left aligned, 1em
+side margins) was rendered and compared on the same paragraphs. The decision
+was to keep upstream's 1.45 / justified / 0.4em: Literata is the only change to
+the reading CSS.
+
 Comparison at reading size — 11 pt, 300 ppi, the page width of this device:
 ![Literata, Bitter and Atkinson Hyperlegible Next at Paperwhite scale](images/reader-fonts.png)
 
