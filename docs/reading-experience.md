@@ -89,6 +89,13 @@ is upstream issue [#8](https://github.com/pragyaangaur/inkwell/issues/8).
 
 ## What is missing in Books
 
+- Landscape reading. `books.c` lays out every page at the fixed `W x VIEW_H`
+  and blits the PGM straight to the framebuffer, and `eink.h` pins the PW4
+  panel at `rotate = 3`. Some books (wide tables, illustrations) would read
+  better sideways. Requested upstream as
+  [pragyaangaur/Inkwell#15](https://github.com/pragyaangaur/inkwell/issues/15);
+  it needs both a swapped layout size and a transposed blit, not just a panel
+  rotation.
 - Dictionary and word lookup: upstream issue [#12](https://github.com/pragyaangaur/inkwell/issues/12).
 - Highlights, notes and comments: upstream issue [#13](https://github.com/pragyaangaur/inkwell/issues/13).
 - A device passcode: upstream issue [#11](https://github.com/pragyaangaur/inkwell/issues/11).
