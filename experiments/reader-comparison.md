@@ -3,15 +3,15 @@
 All readers were tried on the same PW4 with Inkwell running. None of these is
 a recommendation to replace Books; the point is which ones can even run.
 
-**Device state (2026-12-17):** only Verso (stock UI) and Inkwell's own apps are
-installed. KOReader, ShamsaInk and CrossPoint were removed to free the
-userstore; tarballs are in `~/Backups/kindle-apps/2026-12-17/` (koreader,
-shamsaink, crosspoint) if one is needed again.
+**Device state (2026-12-18):** Verso (stock UI), Inkwell's own apps, and
+CrossPoint, reinstalled on 2026-12-18 as build `1df1b8d` to test the fix.
+KOReader and ShamsaInk were removed on 2026-12-17; tarballs are in
+`~/Backups/kindle-apps/2026-12-17/` (koreader, shamsaink) if needed again.
 
 | Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                                            |
 | ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode                      |
-| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher; v0.3.2 targets the PW4 start-up freeze | Works under Inkwell, confirmed interactively. Stock-UI start untested on v0.3.2, see below; removed 2026-12-17                    |
+| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s), and from **build 1df1b8d (2026-12-17) it also starts from KUAL in the stock UI** — the start-up freeze is fixed |
 | **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung; removed 2026-12-17   |
 | **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log; removed 2026-12-17                                                   |
 | **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
@@ -51,7 +51,18 @@ and a 40-second power-button reset was needed again.
 
 Reported with the log and the narrowing:
 [#10 comment](https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7792275822).
-The upstream table still marks the PW4 as frozen.
+
+Build `1df1b8d` from [Actions run 50120409893](https://github.com/chamnit/crosspoint-kindle/actions/runs/50120409893)
+(2026-12-17) fixed it. That build does the three things the report asked for and
+one it only guessed at: start-up lines go to `/tmp` until the first frame, the
+watchdog touches only `/tmp` and `/proc` and gives the UI back before any write
+to `/mnt/us`, its thread dumps land in `/tmp/crosspoint-watchdog.txt`, and the
+launcher moves itself out of a cgroup freezer before starting the app — the
+maintainer's theory for why the stops were always ~0.3 s in.
+
+Installed the same way (extension, scriptlet, probe scriptlet) and **it runs
+from the stock UI**. The upstream test table still marks the PW4 as frozen; a
+report with the new log is the next step.
 
 ## Verso: the stock UI only
 
