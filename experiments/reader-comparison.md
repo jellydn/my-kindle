@@ -11,7 +11,7 @@ KOReader and ShamsaInk were removed on 2026-12-17; tarballs are in
 | Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                                            |
 | ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode                      |
-| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s), and from **build 1df1b8d (2026-12-17) it also starts from KUAL in the stock UI**. Quitting back to the stock UI still freezes; see below |
+| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s). **Build 1df1b8d starts from KUAL in the stock UI and quits back to it** (2026-12-18); an earlier exit freeze was not reproduced; see below |
 | **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung; removed 2026-12-17   |
 | **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log; removed 2026-12-17                                                   |
 | **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
@@ -71,13 +71,34 @@ never printed `CrossPoint exited normally`, and the cleanup trap never wrote
 on screen. That is the same pattern as the original start-up freeze — a stop in
 the exit path, then no UI restore — but at a different point.
 
-`scripts/crosspoint-exit-watchdog.patch` patches the launcher for the next test:
-it resumes awesome and cvm with signals as the *first* cleanup step (before any
-lipc or upstart call), traces each step in `/tmp/crosspoint-cleanup.log`, and
-kills the app 20 s after the exit request if `wait()` has not returned, saving
-its thread states to `/tmp/crosspoint-exit-watchdog.txt`. The patch is installed
-on the device; a retest will say whether the app hang is in the firmware's exit
-save or in a `/mnt/us` write.
+`scripts/crosspoint-exit-watchdog.patch` patches the launcher: it resumes
+awesome and cvm with signals as the *first* cleanup step (before any lipc or
+upstart call), traces each step in `/tmp/crosspoint-cleanup.log`, and kills the
+app 20 s after the exit request if `wait()` has not returned, saving its thread
+states to `/tmp/crosspoint-exit-watchdog.txt`.
+
+**Retested 2026-12-18: both start and quit work.** With the patch installed, a
+longer session (book open, page turns, settings, probe) ended normally:
+
+```
+[kindle] exit requested from the menu
+[kindle] bye
+CrossPoint exited normally
+== cleanup
+Wi-Fi radio restored (0)
+== done
+```
+
+The watchdog did not fire — the app exited on its own — so the first exit
+freeze remains unexplained rather than proven fixed. It may have been a
+one-off stall on the loop-mounted `/mnt/us`. The cleanup trace shows all four
+steps completing in two seconds, and the stock UI repainted. The first run's
+log is kept as `crosspoint.log.old` on the device.
+
+`crosspoint/probe.txt` from the same session has the facts needed for the
+upstream model table: PaperWhite 4 / Moonshine / Rex (FBInk device id 870),
+firmware 5.18.1, 1072x1448 at 300 dpi, stride 1088, 8 bpp, rotation 3,
+Goodix touch on `/dev/input/event2` and the power key on `/dev/input/event0`.
 
 ## Verso: the stock UI only
 

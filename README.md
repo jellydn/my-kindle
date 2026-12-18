@@ -65,7 +65,7 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK); only Verso stays installed.
 - [ ] Overnight battery test. Cause of the 6%/h drain found (SSH wake flag); re-measure a night with suspend enabled.
-- [ ] CrossPoint starts from the stock UI on build 1df1b8d, but quitting back still freezes; an exit watchdog is installed for a retest (reported upstream as #10).
+- [x] CrossPoint starts and quits from the stock UI on build 1df1b8d; the launcher's exit watchdog is installed and one earlier freeze remains unexplained (reported upstream as #10).
 - [ ] Verso under Inkwell waits on upstream (ShaderCompilation/Verso#102).
 - [ ] Send fixes upstream.
 
