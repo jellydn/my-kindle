@@ -120,3 +120,21 @@ so a dump that looks like scrambled noise usually just has the wrong rotation.
 The read fails silently after standby: the buffer comes back blank, which is
 why the same command worked at 16:57 and produced an empty file at 16:56 after
 the device had slept.
+
+## Battery: 30% overnight, and the file behind it
+
+The Settings graph and `linux/battery.log` (one sample every ten minutes)
+showed 29% lost over 42 hours, with long runs of 6% an hour — about 1% every
+ten minutes, in a straight line, day and night. A suspended Kindle loses a
+percent or two a day.
+
+`/mnt/us/linux/ssh-wifi.awake` was created at 15:00 on 2026-12-16, two minutes
+before the first fast sample. It is the SSH app's "Keep on while asleep"
+toggle: `stay_awake()` in `sleep.h` skips the `mem` write to
+`/sys/power/state`, so the screen shows the sleep picture while CPU, RAM and
+Wi-Fi keep running. Removing the file restored suspend; SSH over Wi-Fi stays
+enabled, but the Kindle is now unreachable while asleep until the power button
+is pressed.
+
+Worth keeping in mind for every later test: a single toggle here is worth more
+than any app's CPU use.
