@@ -35,7 +35,7 @@ ssh_k "mkdir -p '$DEST'" || {
 }
 
 before=$(ssh_k "ls '$DEST' | wc -l")
-tar -cf - -C "$here/fonts" literata atkinson-hyperlegible-next |
+COPYFILE_DISABLE=1 tar -cf - -C "$here/fonts" literata atkinson-hyperlegible-next |
 	ssh_k "tar -xkf - -C '$DEST'"
 after=$(ssh_k "ls '$DEST' | wc -l")
 say "Font files: $before -> $after"

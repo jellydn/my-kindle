@@ -30,23 +30,39 @@ Ideas worth trying in that line:
 
 Inkwell ships nine TTFs in `/usr/share/fonts/inkwell/`: Inter (UI), Cormorant
 Garamond (display serif), Caveat, JetBrains Mono and DejaVu chess symbols.
-Extra TTFs dropped into that folder work as MuPDF fallback. Added here (all
-OFL): Noto Serif (regular/bold/italic), Bitter (regular/medium/bold), Lexend
-Deca (regular/medium/bold), and — kept in [../fonts/](../fonts/) with an
-install script — Literata and Atkinson Hyperlegible Next (regular, italic,
-bold, bold italic, medium, medium italic).
+Added here (all OFL): Noto Serif (regular/bold/italic), Bitter
+(regular/medium/bold), Lexend Deca (regular/medium/bold), and — kept in
+[../fonts/](../fonts/) with an install script — Literata and Atkinson
+Hyperlegible Next (regular, italic, bold, bold italic, medium, medium italic).
+
+**MuPDF 1.27.2 on this device does not scan `/usr/share/fonts`.** Dropping a
+TTF into that folder changes nothing: on 2026-12-18, plain `font-family:
+Literata` and `font-family: Bitter` rendered identically to `serif`, even after
+copying `Literata-Regular.ttf` to the top level. The only family that did
+resolve was `Noto Serif`, which turned out to be MuPDF's own bundled face —
+renaming the installed `NotoSerif-Regular.ttf` away changed nothing. What does
+work is a CSS `@font-face` with an explicit path (verified with `mutool draw`
+and in a real EPUB). So installing fonts and pointing CSS at them are two
+separate steps:
 
 ```sh
 SSHPASS='<device password>' scripts/install-fonts.sh
+SSHPASS='<device password>' scripts/set-reading-font.sh
 ```
+
+`set-reading-font.sh` adds four Literata faces to `render.js`, sets
+`body { font-family: Literata, serif !important; }` and keeps the existing
+margins, line height and paragraph spacing. It backs `render.js` up to
+`/root/render.js.orig`; restore with `cp /root/render.js.orig
+/usr/local/share/inkwell/render.js`. Reopen the book to pick the change up —
+`mutool run` reads `render.js` when the render helper starts.
 
 Comparison at reading size — 11 pt, 300 ppi, the page width of this device:
 ![Literata, Bitter and Atkinson Hyperlegible Next at Paperwhite scale](images/reader-fonts.png)
 
-To force a face for every book, add `font-family: Literata, serif !important;`
-to the `body` rule and restart the UI; an EPUB's own embedded font otherwise
-wins. Bookerly is deliberately absent: it ships with Amazon's firmware and
-cannot be redistributed.
+With `font-family: … !important` in the user CSS, Literata applies to every
+book, including those with an embedded font. Bookerly is deliberately absent:
+it ships with Amazon's firmware and cannot be redistributed.
 
 But Books prefers fonts embedded in the EPUB. The bigger win is preparing
 the book in Calibre first: embed a screen-friendly serif (Literata, Charter,

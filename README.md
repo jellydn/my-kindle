@@ -48,6 +48,8 @@ froze, and why. The custom pieces are kept here in full:
 - `scripts/dashboard-reading-stats.patch` - a patch for `dashboard-fetch` that shows the last book, progress and open todo items on the Dashboard.
 - `scripts/dashboard-ai-usage.patch` - shows that section even without a server (`server = local`) and adds AI usage from CodexBar.
 - `scripts/ai-usage-endpoint.py` - serves CodexBar's numbers to the Dashboard from the Mac.
+- `scripts/install-fonts.sh` - installs the OFL reading faces into Inkwell's font folder.
+- `scripts/set-reading-font.sh` - makes Books actually use Literata (MuPDF needs an explicit `@font-face`, it does not scan the font folder).
 - `scripts/sync-apple-books.sh` - repacks DRM-free Apple Books (which Apple stores as unpacked EPUB folders) and copies them into BookOrbit and onto the Kindle.
 - `scripts/library.c` - a Library app that lists the BookOrbit OPDS feed on the Kindle and downloads a book straight into Books.
 - `configs/` - example launcher list and Dashboard configuration.
