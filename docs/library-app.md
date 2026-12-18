@@ -6,6 +6,13 @@ Browser app fetches pages as text — it cannot download files. So the catalogue
 is reached with a small native app, `Library`, built the same way as the Todo
 app: Inkwell's own UI library plus `curl`.
 
+A generic version is proposed upstream in draft
+[PR #25](https://github.com/pragyaangaur/inkwell/pull/25) (for issue #14): any
+OPDS server, the address in `linux/library.conf` as `url =`, shelves, search
+and paging. It was tested on this PW4 against BookOrbit, then the device was
+put back to this app. Until it is merged, this page describes the app that is
+installed.
+
 What it does:
 
 - fetches the BookOrbit OPDS feed over Wi-Fi and lists title and author;
