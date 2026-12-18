@@ -3,6 +3,10 @@
 #
 #   SSHPASS='device password' scripts/set-reading-font.sh
 #
+# Only needed on a Books without pragyaangaur/inkwell#17. With #17, pick the
+# font under Aa in the reading menu instead (see docs/reading-experience.md);
+# installing that build replaces render.js, which removes this edit.
+#
 # MuPDF in Inkwell 1.1.0 does not scan /usr/share/fonts: installing a TTF there
 # alone changes nothing (tested 2026-12-18 with `mutool draw`). A user CSS
 # @font-face with an explicit path is what loads the face. This script adds
