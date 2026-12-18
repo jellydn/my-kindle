@@ -154,8 +154,8 @@ book; the PR now searches 2 pages plus 1% of the book.
 Still missing: a device passcode, upstream issue
 [#11](https://github.com/pragyaangaur/inkwell/issues/11).
 
-Before these PRs, the alternatives were KOReader, Verso or CrossPoint, which
-all have some of them; see
+Until these PRs are merged, the alternatives are KOReader, Verso or
+CrossPoint, which all have some of them; see
 [../experiments/reader-comparison.md](../experiments/reader-comparison.md).
 Verso is the one already installed that has dictionaries, highlights and
 notes, and on 2026-12-18 the device owner called it the best reading experience

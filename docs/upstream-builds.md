@@ -78,9 +78,9 @@ ssh -p 2022 root@<kindle> 'cp -p /mnt/us/linux/backup-pre-<label>/reader/* /mnt/
 An app that was new in the build, and not on the Kindle before, stays after a
 restore. It is harmless: nothing on the home screen starts it.
 
-A backup folder that the script did not make, such as `backup-pre-pr18` from
-the hand installs on 2026-12-18, has no `bin/` folder. `restore` refuses it;
-copy its files back by hand.
+The hand installs on 2026-12-18 left backup folders such as `backup-pre-pr18`
+that the script did not make. `restore` refuses any folder without `bin/` and
+`render.js`; copy the files of such a folder back by hand.
 
 ## Things learned while testing
 
