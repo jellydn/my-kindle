@@ -1,24 +1,73 @@
 # Installing an Inkwell PR build, and going back
 
-The fixes made on this device are open PRs on Inkwell. To run one before it
-is merged, install its apps over SSH with `scripts/inkwell-build.sh`. It backs
-up what it replaces on the Kindle's drive, and `restore` puts that back.
+The fixes made on this device went to Inkwell as PRs. Most are merged and
+released; the rest are open. To run an open one, install its apps over SSH
+with `scripts/inkwell-build.sh`. It backs up what it replaces on the Kindle's
+drive, and `restore` puts that back.
 
-## The open PRs
+## Merged and released
 
-They are stacked: each branch is built on the one above it, so the last one
-has all five. Each PR targets `main`, because GitHub cannot base a PR on a
-branch that exists only in a fork; review only each PR's own commits.
+The reading stack (#16 to #20) and CI (#21) were merged upstream together on
+2026-12-18, and #24 a little later. Upstream then released them in two
+editions:
 
-| PR                                                     | Branch                   | Issue                                                    | Device test on the PW4 (2026-12-18)                                                         |
-| ------------------------------------------------------ | ------------------------ | -------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| [#16](https://github.com/pragyaangaur/inkwell/pull/16) | `fix/eink-ghosting`      | [#8](https://github.com/pragyaangaur/inkwell/issues/8)   | Pass: full flash on app open, back home, clock tap, page-number tap and every 6th page      |
-| [#17](https://github.com/pragyaangaur/inkwell/pull/17) | `feat/epub-typography`   | [#9](https://github.com/pragyaangaur/inkwell/issues/9)   | Pass: Literata from `/mnt/us/fonts` (variable font), Dark weight, 1.4 spacing; book reflows |
-| [#18](https://github.com/pragyaangaur/inkwell/pull/18) | `feat/landscape-reading` | [#15](https://github.com/pragyaangaur/inkwell/issues/15) | Pass so far: turned layout and taps; sleep and wake while turned not checked                |
-| [#19](https://github.com/pragyaangaur/inkwell/pull/19) | `feat/dictionary-lookup` | [#12](https://github.com/pragyaangaur/inkwell/issues/12) | Pass: WordNet download in about 10 s, hold on a word shows its entry                        |
-| [#20](https://github.com/pragyaangaur/inkwell/pull/20) | `feat/highlights`        | [#13](https://github.com/pragyaangaur/inkwell/issues/13) | Pass: highlight, note, list, export, Go to after reflow (bug found and fixed)               |
+- [v1.4.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.4.0),
+  Common (PW3 and PW4): typography, dictionaries, highlights and notes.
+- [v1.5.1](https://github.com/pragyaangaur/inkwell/releases/tag/v1.5.1),
+  Paperwhite 4: all of the above, plus landscape, the refresh changes and the
+  Wi-Fi fix from #24. This is the edition for this device.
 
-The branches are on [jellydn/inkwell](https://github.com/jellydn/inkwell).
+Before the merge, #21's workflow built two prereleases on the fork,
+[v1.4.0-stack.1](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.1)
+and [v1.4.0-stack.2](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.2).
+
+| PR                                                     | Issue                                                    | What                                             | Device test on the PW4 (2026-12-18)                                                         |
+| ------------------------------------------------------ | -------------------------------------------------------- | ------------------------------------------------ | ------------------------------------------------------------------------------------------- |
+| [#16](https://github.com/pragyaangaur/inkwell/pull/16) | [#8](https://github.com/pragyaangaur/inkwell/issues/8)   | Ghosting: count every refresh                    | Pass: full flash on app open, back home, clock tap, page-number tap and every 6th page      |
+| [#17](https://github.com/pragyaangaur/inkwell/pull/17) | [#9](https://github.com/pragyaangaur/inkwell/issues/9)   | Text and display settings (Aa)                   | Pass: Literata from `/mnt/us/fonts` (variable font), Dark weight, 1.4 spacing; book reflows |
+| [#18](https://github.com/pragyaangaur/inkwell/pull/18) | [#15](https://github.com/pragyaangaur/inkwell/issues/15) | Landscape reading                                | Pass so far: turned layout and taps; sleep and wake while turned not checked                |
+| [#19](https://github.com/pragyaangaur/inkwell/pull/19) | [#12](https://github.com/pragyaangaur/inkwell/issues/12) | Dictionary lookup                                | Pass: WordNet download in about 10 s, hold on a word shows its entry                        |
+| [#20](https://github.com/pragyaangaur/inkwell/pull/20) | [#13](https://github.com/pragyaangaur/inkwell/issues/13) | Highlights and notes                             | Pass: highlight, note, list, export, Go to after reflow (bug found and fixed)               |
+| [#21](https://github.com/pragyaangaur/inkwell/pull/21) |                                                          | CI builds and releases with GitHub Actions       | Not needed: no code that runs on the Kindle                                                 |
+| [#24](https://github.com/pragyaangaur/inkwell/pull/24) | [#23](https://github.com/pragyaangaur/inkwell/issues/23) | Wi-Fi comes back after a suspend (`wlan` script) | Pass: Wi-Fi and SSH back about 7 s after a wake, and after a reboot                         |
+
+On the PW4, Wi-Fi stayed down after every sleep because Inkwell suspended with
+the `bcmdhd` driver still loaded. #24 adds a `wlan` script that unloads the
+driver before a suspend and loads it again after, as Amazon's firmware does.
+
+The stack's PRs all targeted `main`, because GitHub cannot base a PR on a
+branch that exists only in a fork. A comment on #16 asks upstream to turn on
+stacked PRs, so later stacks show only their own commits.
+
+## Open PRs
+
+| PR                                                     | Issue                                                    | What                                                      | Device test on the PW4                                  |
+| ------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
+| [#25](https://github.com/pragyaangaur/inkwell/pull/25) | [#14](https://github.com/pragyaangaur/inkwell/issues/14) | Library app for any OPDS server ([notes](library-app.md)) | Pass against BookOrbit: shelves, search, download, open |
+| [#26](https://github.com/pragyaangaur/inkwell/pull/26) | [#6](https://github.com/pragyaangaur/inkwell/issues/6)   | Software update over Wi-Fi, with rollback                 | Pass: update, carry-over, manual rollback               |
+| [#28](https://github.com/pragyaangaur/inkwell/pull/28) |                                                          | Home shows up to 20 apps                                  | Not yet (the PW4 runs a battery test)                   |
+| [#29](https://github.com/pragyaangaur/inkwell/pull/29) | [#27](https://github.com/pragyaangaur/inkwell/issues/27) | `tap` finds the touch panel (`event2` on the PW4)         | Not yet                                                 |
+
+**Software update (#26).** Settings → Software update checks GitHub for the
+newest release of the running edition, downloads it, checks it against
+`SHA256SUMS` and stages it. `boot.sh` installs it at the next restart, before
+it mounts anything, and keeps the old image as `alpine.img.old`. A new image
+that does not keep its home screen up for 20 s is rolled back at the next
+boot. A manual rollback is in Settings and in a new **Inkwell: roll back**
+library script. The update carries over the home app list (with Verso),
+`/etc/dropbear` host keys, `/root` and the paths in `/etc/own/keep`. It
+refuses every release up to 1.5.1, because those cannot roll back, so it works
+only from the first release after #26 merges. Until then, update by hand as
+the release notes say.
+
+**Home (#28).** Home read at most 16 apps. With Library the stock list is 16,
+so an added entry such as Verso did not show, and a drag to reorder deleted
+the hidden lines from `/etc/own/apps`. #28 shows 20 and keeps lines past the
+limit.
+
+**Tap (#29).** On the PW4, `event1` is the power chip and the touch panel is
+`event2`, so `tap x y` over SSH did nothing. #29 opens the first node with
+touch axes, as the apps do.
 
 ## Build a branch
 
@@ -28,7 +77,7 @@ then `brew install llvm lld cmake ninja e2fsprogs` on a Mac):
 ```sh
 git clone https://github.com/jellydn/inkwell ~/src/inkwell
 cd ~/src/inkwell
-git switch feat/highlights   # the top of the stack
+git switch feat/ota-update   # or the branch of the PR you want
 ./build-ui.sh                # the apps go to out/
 ```
 
@@ -51,14 +100,18 @@ A release zip works the same way. The script reads the apps out of the zip's
 `linux/alpine.img` with `debugfs`:
 
 ```sh
-KINDLE_HOST=<kindle> scripts/inkwell-build.sh install ~/Downloads/Inkwell-1.3.0.zip
+KINDLE_HOST=<kindle> scripts/inkwell-build.sh install ~/Downloads/Inkwell-1.5.1.zip
 ```
 
-Only the apps and `render.js` change. `boot.sh` and the rest of the Alpine
-image stay as they are; for those, install the release the upstream way.
+Only the apps and `render.js` change. `boot.sh`, `own-init` and the other
+scripts in the Alpine image stay as they are. A change there needs a full
+image install, the upstream way: #24, for example, is mostly the new `wlan`
+script and `own-init`, so installing its apps alone does not fix Wi-Fi.
 
 SSH uses your key on port 2022 (Wi-Fi). Set `SSHPASS` to log in with the
 device password, or `KINDLE_HOST=192.168.15.244 KINDLE_PORT=2222` for USB.
+Which port answers over Wi-Fi changed between tests (2022 one day, 2222
+another), so try `KINDLE_PORT=2222` when 2022 refuses.
 
 ## Go back
 

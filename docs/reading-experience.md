@@ -1,9 +1,10 @@
 # Reading experience (Books)
 
-Five open Inkwell PRs, made from this device, add what Books lacked: fewer
-ghosts, text settings, landscape, a dictionary and highlights. They are not
-merged yet; [upstream-builds.md](upstream-builds.md) shows how to install them
-and go back. The sections below say what each one changes.
+Five Inkwell PRs, made from this device, add what Books lacked: fewer ghosts,
+text settings, landscape, a dictionary and highlights. They are merged and
+released in v1.4.0 (common) and v1.5.x (PW4 edition, which adds landscape);
+see [upstream-builds.md](upstream-builds.md). The sections below say what
+each one changes.
 
 ## How Books renders
 
@@ -152,7 +153,7 @@ book; the PR now searches 2 pages plus 1% of the book.
 Still missing: a device passcode, upstream issue
 [#11](https://github.com/pragyaangaur/inkwell/issues/11).
 
-Until these PRs are merged, the alternatives are KOReader, Verso or
+On a release before v1.4.0, the alternatives are KOReader, Verso or
 CrossPoint, which all have some of them; see
 [../experiments/reader-comparison.md](../experiments/reader-comparison.md).
 Verso is the one already installed that has dictionaries, highlights and
