@@ -4,7 +4,7 @@ Ghosting on the PW4 came from a refresh counter that most screen updates
 skipped. The fix is in
 [pragyaangaur/inkwell#16](https://github.com/pragyaangaur/inkwell/pull/16)
 (issue [#8](https://github.com/pragyaangaur/inkwell/issues/8)), tested on this
-device. Until it is merged, the fix is only on a Kindle that runs that branch
+device. It is merged and released in v1.4.0 and v1.5.x
 (see [upstream-builds.md](upstream-builds.md)).
 
 ## Waveforms
