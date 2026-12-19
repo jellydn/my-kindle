@@ -30,7 +30,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Battery         | [Why it drained overnight, and how to read the log](docs/battery.md)   |
 | Experiments     | [Reader comparison](experiments/reader-comparison.md)                  |
 | Resources       | [Links and upstream issues](resources/links.md)                        |
-| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) |
+| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) · [CrossPoint exit watchdog — 2026-12-19](journal/2026-12-19-crosspoint-exit-watchdog.md) |
 
 ## What is in this repo
 
@@ -66,7 +66,7 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK); only Verso stays installed.
 - [ ] Overnight battery test. Cause of the 6%/h drain found (SSH wake flag); re-measure a night with suspend enabled.
-- [x] CrossPoint starts and quits from the stock UI on build 1df1b8d; the launcher's exit watchdog is installed and one earlier freeze remains unexplained (reported upstream as #10).
+- [ ] CrossPoint starts from the stock UI, but an exit can hang: on build ea8b0f5 the exit watchdog gives the UI back after 15 s, yet CrossPoint keeps running until a reboot (reported upstream as #10).
 - [ ] Verso under Inkwell waits on upstream (ShaderCompilation/Verso#102).
 - [ ] Landscape reading in Books waits on upstream (pragyaangaur/Inkwell#15).
 - [ ] Send fixes upstream.

@@ -3,15 +3,16 @@
 All readers were tried on the same PW4 with Inkwell running. None of these is
 a recommendation to replace Books; the point is which ones can even run.
 
-**Device state (2026-12-18):** Verso (stock UI), Inkwell's own apps, and
-CrossPoint, reinstalled on 2026-12-18 as build `1df1b8d` to test the fix.
+**Device state (2026-12-19):** Verso (stock UI), Inkwell's own apps, and
+CrossPoint, updated on 2026-12-19 to build `ea8b0f5` (exit watchdog) for
+issue #10.
 KOReader and ShamsaInk were removed on 2026-12-17; tarballs are in
 `~/Backups/kindle-apps/2026-12-17/` (koreader, shamsaink) if needed again.
 
 | Reader                             | What it is                                                             | Can it run under Inkwell?                                      | Result                                                                                                                            |
 | ---------------------------------- | ---------------------------------------------------------------------- | -------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
 | **Inkwell Books**                  | Inkwell's own app, MuPDF rendering                                     | Yes, native                                                    | Works. The baseline: EPUB/PDF/MOBI/FB2, 8 sizes, justified + hyphenated, per-book position, PDF columns mode                      |
-| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s). **Build 1df1b8d starts from KUAL in the stock UI and quits back to it** (2026-12-18); an earlier exit freeze was not reproduced; see below |
+| **CrossPoint (crosspoint-kindle)** | Static ARM/musl port of the ESP32 reader's simulator HAL, FBInk output | Yes, from the launcher                                   | Works under Inkwell (0.3 s). Starts from KUAL in the stock UI; **an exit can hang**: on build ea8b0f5 the watchdog gives the UI back, but the app keeps running until a reboot (2026-12-19); see below |
 | **KOReader**                       | Stock Kindle build on the userstore (v2026.03)                         | Only with hacks                                                | Needs `/mnt/us` remounted exec and the stock glibc loader via the `kindle` chroot. It started and then hung; removed 2026-12-17   |
 | **ShamsaInk**                      | Farsi-first EPUB reader (Go + Rust)                                    | Tried from the launcher                                        | Drew its library (2.1 s) and then hung, no error in its log; removed 2026-12-17                                                   |
 | **Verso**                          | Rust EPUB/PDF reader with dictionaries and highlights                  | Built for the stock UI only                                    | Reads well from the stock UI (user-tested). **Owner's pick for the best reading experience overall** (2026-12-18). Under Inkwell its launcher exits at the first `powerd` check; upstream question filed |
@@ -100,6 +101,26 @@ upstream model table: PaperWhite 4 / Moonshine / Rex (FBInk device id 870),
 firmware 5.18.1, 1072x1448 at 300 dpi, stride 1088, 8 bpp, rotation 3,
 Goodix touch on `/dev/input/event2` and the power key on `/dev/input/event0`.
 
+**Build `ea8b0f5`, 2026-12-19: the exit hang is real.** Upstream's test build
+([run 50311124535](https://github.com/chamnit/crosspoint-kindle/actions/runs/50311124535))
+adds its own exit watchdog: 15 s after Exit it records the threads, kills
+CrossPoint and restores the Kindle UI. It replaces our patch. A short session
+(Settings screens only, as in the first frozen run) hung again:
+
+- `crosspoint.log` ends at `[kindle] releasing the touchscreen`; no `bye`.
+- The watchdog fired 15 s after Exit and the stock home screen was back
+  3 s later, so the owner saw no freeze.
+- The main thread was `R (running)` with `wchan=0`, and it survived SIGKILL:
+  the framework's freeze detector reported it at 47–88 % CPU until a reboot
+  three minutes later.
+- Two later starts from KUAL did nothing: the launcher never ran again.
+
+The watchdog report survived the reboot only through its `/dev/kmsg` copy, in
+the stock syslog (`/proc/1/root/var/local/log/messages_*.gz` from Inkwell).
+Reported in a
+[#10 comment](https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7860658192);
+details in [the 2026-12-19 journal](../journal/2026-12-19-crosspoint-exit-watchdog.md).
+
 ## Verso: the stock UI only
 
 Verso 0.6.2 is the best reader tried from the stock UI: dictionaries,
@@ -141,5 +162,6 @@ launcher patch that skips the check when `lipc-get-prop` is missing:
 - For reading inside Inkwell: **Books**, with prepared EPUBs and the CSS tweaks
   in [../docs/reading-experience.md](../docs/reading-experience.md). MuPDF
   here needs an explicit `@font-face`; Literata is now active.
-- CrossPoint is installed again as build `1df1b8d` and works from the stock UI,
-  but it offers no advantage over Books or Verso for daily reading.
+- CrossPoint is installed as build `ea8b0f5`. It starts from the stock UI,
+  but an exit can leave it running until a reboot, and it offers no advantage
+  over Books or Verso for daily reading.
