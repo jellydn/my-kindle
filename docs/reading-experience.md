@@ -73,6 +73,8 @@ But Books prefers fonts embedded in the EPUB. The bigger win is preparing
 the book in Calibre first: embed a screen-friendly serif (Literata, Charter,
 Bitter), strip publisher margins, fix broken metadata.
 
+See [comics.md](comics.md) for CBZ files and Books' Panels mode.
+
 ## Refresh behaviour
 
 Measured by the Inkwell project on this class of hardware:

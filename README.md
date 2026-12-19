@@ -22,6 +22,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Jailbreak       | [How the device got here, and where to read up](docs/jailbreak.md)     |
 | Apps            | [Launcher list and custom apps](docs/apps-and-launcher.md)             |
 | Reading         | [Books, fonts and reading CSS](docs/reading-experience.md)             |
+| Comics          | [CBZ, Panels mode and panel detection](docs/comics.md)                |
 | Connectivity    | [USB, SSH and file transfer](docs/usb-and-ssh.md)                      |
 | Library server  | [BookOrbit on the Mac](docs/bookorbit.md)                              |
 | Apple Books     | [Syncing Apple Books in](docs/apple-books-sync.md)                     |
