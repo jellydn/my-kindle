@@ -22,6 +22,27 @@ Issues opened from this device:
 | [#12](https://github.com/pragyaangaur/inkwell/issues/12) | Dictionary and word lookup in Books                    |
 | [#13](https://github.com/pragyaangaur/inkwell/issues/13) | Highlights, notes and comments in Books                |
 | [#14](https://github.com/pragyaangaur/inkwell/issues/14) | Plans for a library server like BookOrbit (OPDS, sync) |
+| [#15](https://github.com/pragyaangaur/inkwell/issues/15) | Landscape reading in Books                             |
+| [#23](https://github.com/pragyaangaur/inkwell/issues/23) | Wi-Fi does not come back after suspend on the PW4      |
+| [#27](https://github.com/pragyaangaur/inkwell/issues/27) | `tap` sends touches to the power chip on the PW4       |
+
+Pull requests from this device, from [jellydn/inkwell](https://github.com/jellydn/inkwell). Device test results are in [../docs/upstream-builds.md](../docs/upstream-builds.md).
+
+| PR                                                     | Issue | Topic                                                    | State  |
+| ------------------------------------------------------ | ----- | -------------------------------------------------------- | ------ |
+| [#16](https://github.com/pragyaangaur/inkwell/pull/16) | #8    | Count every refresh, configurable interval, manual flash | merged |
+| [#17](https://github.com/pragyaangaur/inkwell/pull/17) | #9    | Text and display settings (Aa page)                      | merged |
+| [#18](https://github.com/pragyaangaur/inkwell/pull/18) | #15   | Landscape reading                                        | merged |
+| [#19](https://github.com/pragyaangaur/inkwell/pull/19) | #12   | Dictionary lookup (StarDict)                             | merged |
+| [#20](https://github.com/pragyaangaur/inkwell/pull/20) | #13   | Highlights and notes                                     | merged |
+| [#21](https://github.com/pragyaangaur/inkwell/pull/21) |       | CI builds and releases with GitHub Actions               | merged |
+| [#24](https://github.com/pragyaangaur/inkwell/pull/24) | #23   | Unload the PW4 Wi-Fi driver around a suspend             | merged |
+| [#25](https://github.com/pragyaangaur/inkwell/pull/25) | #14   | Library: browse and download from any OPDS server        | draft  |
+| [#26](https://github.com/pragyaangaur/inkwell/pull/26) | #6    | Software update over Wi-Fi with a fallback image         | open   |
+| [#28](https://github.com/pragyaangaur/inkwell/pull/28) |       | Home shows up to 20 apps, keeps lines past the limit     | draft  |
+| [#29](https://github.com/pragyaangaur/inkwell/pull/29) | #27   | `tap` finds the touch panel                              | draft  |
+
+Releases: upstream [v1.4.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.4.0) (common) and [v1.5.1](https://github.com/pragyaangaur/inkwell/releases/tag/v1.5.1) (PW4 edition); fork prereleases [v1.4.0-stack.1](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.1) and [v1.4.0-stack.2](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.2). Battery test branch: [fix/awake-expiry](https://github.com/jellydn/inkwell/tree/fix/awake-expiry).
 
 ## Readers
 
@@ -32,7 +53,10 @@ Issues opened from this device:
   - v0.3.2 test (still frozen, one stage later): https://github.com/chamnit/crosspoint-kindle/issues/10#issuecomment-7792275822
 - KOReader: https://github.com/koreader/koreader
 - Verso: https://github.com/ShaderCompilation/Verso
-  - Inkwell / replacement-home support question: https://github.com/ShaderCompilation/Verso/issues/102
+  - Inkwell / replacement-home support question, with device findings: https://github.com/ShaderCompilation/Verso/issues/102
+  - Powerd-free Kindle mode, so Verso runs under Inkwell (draft PoC): https://github.com/ShaderCompilation/Verso/pull/118
+  - macOS build issues found on the way: https://github.com/ShaderCompilation/Verso/issues/115 (crengine-sys host build), https://github.com/ShaderCompilation/Verso/issues/116 (tests)
+  - Not portable to the Xteink X4C: a 26.8 MB binary against a 7.9 MB app slot, and 30–56 MB RSS against 8 MB PSRAM
 - ShamsaInk: https://github.com/ardeshirj/shamsaink
 - AnkINK: https://github.com/nimamox/AnkINK
 

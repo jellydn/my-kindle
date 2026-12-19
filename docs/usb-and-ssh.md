@@ -59,6 +59,13 @@ the next reboot. Executables of our own therefore live inside the Alpine
 image (`/usr/local/bin`), and only the stock-UI apps are run from the
 userstore with a remount.
 
+## Installing a PR build
+
+To try an Inkwell branch or release on the device, with a backup on the
+Kindle's drive and a `restore` step, see
+[upstream-builds.md](upstream-builds.md). Do not put the Kindle to sleep over
+SSH while testing: sleep turns off Wi-Fi, and only the power button wakes it.
+
 ## Long transfers and sleep
 
 The Kindle sleeps after 15 minutes without a touch, and SSH pauses while it

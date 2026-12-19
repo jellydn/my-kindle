@@ -11,7 +11,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 - Device: Kindle Paperwhite 4 (10th gen, 2018), 32 GB, i.MX6 SoloLite Lite.
 - System: Inkwell 1.1.0 on Alpine Linux 3.24.2, kernel 4.1.15-lab126.
 - Host: macOS, talking to the Kindle over Wi-Fi SSH and the USB network link.
-- Preferred reader: Verso (stock UI) by the owner's judgement; Books is the Inkwell-native option.
+- Preferred reader: Verso, by the owner's judgement, now started from the Inkwell home screen; Books is the Inkwell-native option.
 - Library server: BookOrbit (Docker) on the Mac, serving `~/Books`.
 
 ## Knowledge base
@@ -22,6 +22,8 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Jailbreak       | [How the device got here, and where to read up](docs/jailbreak.md)     |
 | Apps            | [Launcher list and custom apps](docs/apps-and-launcher.md)             |
 | Reading         | [Books, fonts and reading CSS](docs/reading-experience.md)             |
+| E-ink refresh   | [Why ghosting built up, and the fix](docs/eink-refresh.md)             |
+| Upstream builds | [Install an Inkwell PR build, and go back](docs/upstream-builds.md)    |
 | Connectivity    | [USB, SSH and file transfer](docs/usb-and-ssh.md)                      |
 | Library server  | [BookOrbit on the Mac](docs/bookorbit.md)                              |
 | Apple Books     | [Syncing Apple Books in](docs/apple-books-sync.md)                     |
@@ -30,7 +32,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Battery         | [Why it drained overnight, and how to read the log](docs/battery.md)   |
 | Experiments     | [Reader comparison](experiments/reader-comparison.md)                  |
 | Resources       | [Links and upstream issues](resources/links.md)                        |
-| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) |
+| Journal         | [First day — 2026-12-16](journal/2026-12-16-first-day.md) · [Catalogue and CrossPoint — 2026-12-17](journal/2026-12-17-catalogue-and-crosspoint.md) · [Upstream stack — 2026-12-18](journal/2026-12-18-upstream-stack.md) · [Merged, and Verso at home — 2026-12-19](journal/2026-12-19-merged-and-verso.md) |
 
 ## What is in this repo
 
@@ -50,7 +52,8 @@ froze, and why. The custom pieces are kept here in full:
 - `scripts/dashboard-ai-usage.patch` - shows that section even without a server (`server = local`) and adds AI usage from CodexBar.
 - `scripts/ai-usage-endpoint.py` - serves CodexBar's numbers to the Dashboard from the Mac.
 - `scripts/install-fonts.sh` - installs the OFL reading faces into Inkwell's font folder.
-- `scripts/set-reading-font.sh` - makes Books actually use Literata (MuPDF needs an explicit `@font-face`, it does not scan the font folder).
+- `scripts/set-reading-font.sh` - makes Books actually use Literata (MuPDF needs an explicit `@font-face`, it does not scan the font folder). Only needed without [Inkwell#17](https://github.com/pragyaangaur/inkwell/pull/17), which adds a font setting.
+- `scripts/inkwell-build.sh` - installs the apps of an Inkwell branch build or release over SSH, with a backup on the Kindle that `restore` puts back.
 - `scripts/sync-apple-books.sh` - repacks DRM-free Apple Books (which Apple stores as unpacked EPUB folders) and copies them into BookOrbit and onto the Kindle.
 - `scripts/library.c` - a Library app that lists the BookOrbit OPDS feed on the Kindle and downloads a book straight into Books.
 - `configs/` - example launcher list and Dashboard configuration.
@@ -65,11 +68,17 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Sync DRM-free Apple Books into BookOrbit and onto the Kindle.
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK); only Verso stays installed.
-- [ ] Overnight battery test. Cause of the 6%/h drain found (SSH wake flag); re-measure a night with suspend enabled.
+- [ ] Overnight battery test. Cause of the 6%/h drain found (SSH wake flag); a night with [`fix/awake-expiry`](https://github.com/jellydn/inkwell/tree/fix/awake-expiry) (2 h limit on Keep on while asleep, Suspend/Resume lines in `battery.log`) is running.
 - [x] CrossPoint starts and quits from the stock UI on build 1df1b8d; the launcher's exit watchdog is installed and one earlier freeze remains unexplained (reported upstream as #10).
-- [ ] Verso under Inkwell waits on upstream (ShaderCompilation/Verso#102).
-- [ ] Landscape reading in Books waits on upstream (pragyaangaur/Inkwell#15).
-- [ ] Send fixes upstream.
+- [x] Verso runs under Inkwell from a home entry, with a powerd-free Kindle mode (draft [ShaderCompilation/Verso#118](https://github.com/ShaderCompilation/Verso/pull/118), findings on [#102](https://github.com/ShaderCompilation/Verso/issues/102)); used daily. A port to the Xteink X4C is not feasible.
+- [ ] Landscape reading in Books: [#18](https://github.com/pragyaangaur/inkwell/pull/18) for #15 is merged and in v1.5.1 (PW4 edition); sleep and wake while turned still to check.
+- [x] Send fixes upstream ([device results](docs/upstream-builds.md#merged-and-released)).
+  - [x] Ghosting, text settings, dictionary, highlights and CI: [#16](https://github.com/pragyaangaur/inkwell/pull/16) to [#21](https://github.com/pragyaangaur/inkwell/pull/21), merged and released in v1.4.0 (common) and v1.5.x (PW4).
+  - [x] Wi-Fi back after a suspend on the PW4: [#24](https://github.com/pragyaangaur/inkwell/pull/24) for #23, merged and in v1.5.1.
+  - [ ] Generic OPDS Library app: [#25](https://github.com/pragyaangaur/inkwell/pull/25) for #14, draft.
+  - [ ] Software update over Wi-Fi with rollback: [#26](https://github.com/pragyaangaur/inkwell/pull/26) for #6, in review; works from the first release after it merges.
+  - [ ] Home shows up to 20 apps: [#28](https://github.com/pragyaangaur/inkwell/pull/28), draft.
+  - [ ] `tap` finds the touch panel: [#29](https://github.com/pragyaangaur/inkwell/pull/29) for #27, draft.
 
 ## Notes
 
