@@ -59,10 +59,10 @@ The Dashboard and home screen show the local time after that.
 
 ## Sleep and the battery
 
-A suspended Kindle loses about a percent a day; this one lost 6% an hour for
-two days because the SSH app's "Keep on while asleep" toggle was on, which
-keeps the CPU and Wi-Fi running behind the sleep screen. See
-[battery.md](battery.md). Any app here sleeps after 15 minutes idle by writing
+A suspended PW4 loses about 0.55% an hour. With the SSH app's "Keep on while
+asleep" toggle on, the CPU and Wi-Fi keep running behind the sleep screen for
+2 hours first, at about 1% an hour; before Inkwell #31 that lasted all night.
+See [battery.md](battery.md). Any app here sleeps after 15 minutes idle by writing
 `mem` to `/sys/power/state`; the power button wakes it.
 
 ## Where things live

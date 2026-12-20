@@ -66,7 +66,7 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Sync DRM-free Apple Books into BookOrbit and onto the Kindle.
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
 - [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK); only Verso stays installed.
-- [ ] Overnight battery test. Cause of the 6%/h drain found (SSH wake flag); re-measure a night with suspend enabled.
+- [x] Overnight battery test. The SSH wake flag kept the Kindle up all night (1–1.8%/h); it now suspends after 2 hours (Inkwell #31), and a suspended night measured 0.55%/h.
 - [ ] CrossPoint starts from the stock UI, but an exit can hang: on build ea8b0f5 the exit watchdog gives the UI back after 15 s, yet CrossPoint keeps running until a reboot (reported upstream as #10).
 - [ ] Verso under Inkwell waits on upstream (ShaderCompilation/Verso#102).
 - [ ] Landscape reading in Books waits on upstream (pragyaangaur/Inkwell#15).
