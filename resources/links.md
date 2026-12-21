@@ -37,12 +37,13 @@ Pull requests from this device, from [jellydn/inkwell](https://github.com/jellyd
 | [#20](https://github.com/pragyaangaur/inkwell/pull/20) | #13   | Highlights and notes                                     | merged |
 | [#21](https://github.com/pragyaangaur/inkwell/pull/21) |       | CI builds and releases with GitHub Actions               | merged |
 | [#24](https://github.com/pragyaangaur/inkwell/pull/24) | #23   | Unload the PW4 Wi-Fi driver around a suspend             | merged |
-| [#25](https://github.com/pragyaangaur/inkwell/pull/25) | #14   | Library: browse and download from any OPDS server        | draft  |
-| [#26](https://github.com/pragyaangaur/inkwell/pull/26) | #6    | Software update over Wi-Fi with a fallback image         | open   |
-| [#28](https://github.com/pragyaangaur/inkwell/pull/28) |       | Home shows up to 20 apps, keeps lines past the limit     | draft  |
-| [#29](https://github.com/pragyaangaur/inkwell/pull/29) | #27   | `tap` finds the touch panel                              | draft  |
+| [#25](https://github.com/pragyaangaur/inkwell/pull/25) | #14   | Library: browse and download from any OPDS server        | merged |
+| [#26](https://github.com/pragyaangaur/inkwell/pull/26) | #6    | Software update over Wi-Fi with a fallback image         | merged |
+| [#28](https://github.com/pragyaangaur/inkwell/pull/28) |       | Home shows up to 20 apps, keeps lines past the limit     | merged |
+| [#29](https://github.com/pragyaangaur/inkwell/pull/29) | #27   | `tap` finds the touch panel                              | merged |
+| [#31](https://github.com/pragyaangaur/inkwell/pull/31) |       | Suspend after 2 hours even with Keep on while asleep     | merged |
 
-Releases: upstream [v1.4.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.4.0) (common) and [v1.5.1](https://github.com/pragyaangaur/inkwell/releases/tag/v1.5.1) (PW4 edition); fork prereleases [v1.4.0-stack.1](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.1) and [v1.4.0-stack.2](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.2). Battery test branch: [fix/awake-expiry](https://github.com/jellydn/inkwell/tree/fix/awake-expiry).
+Releases: upstream [v1.4.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.4.0) (common) and [v1.5.1](https://github.com/pragyaangaur/inkwell/releases/tag/v1.5.1) (PW4 edition), then [v1.6.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.6.0) and [v1.7.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.7.0); software update (#26) in the betas [v1.8.0-beta.2](https://github.com/pragyaangaur/inkwell/releases/tag/v1.8.0-beta.2) and [v1.9.0-beta.2](https://github.com/pragyaangaur/inkwell/releases/tag/v1.9.0-beta.2); fork prereleases [v1.4.0-stack.1](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.1) and [v1.4.0-stack.2](https://github.com/jellydn/inkwell/releases/tag/v1.4.0-stack.2).
 
 ## Readers
 

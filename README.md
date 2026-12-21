@@ -76,10 +76,8 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Send fixes upstream ([device results](docs/upstream-builds.md#merged-and-released)).
   - [x] Ghosting, text settings, dictionary, highlights and CI: [#16](https://github.com/pragyaangaur/inkwell/pull/16) to [#21](https://github.com/pragyaangaur/inkwell/pull/21), merged and released in v1.4.0 (common) and v1.5.x (PW4).
   - [x] Wi-Fi back after a suspend on the PW4: [#24](https://github.com/pragyaangaur/inkwell/pull/24) for #23, merged and in v1.5.1.
-  - [ ] Generic OPDS Library app: [#25](https://github.com/pragyaangaur/inkwell/pull/25) for #14, draft.
-  - [ ] Software update over Wi-Fi with rollback: [#26](https://github.com/pragyaangaur/inkwell/pull/26) for #6, in review; works from the first release after it merges.
-  - [ ] Home shows up to 20 apps: [#28](https://github.com/pragyaangaur/inkwell/pull/28), draft.
-  - [ ] `tap` finds the touch panel: [#29](https://github.com/pragyaangaur/inkwell/pull/29) for #27, draft.
+  - [x] Generic OPDS Library app, 20 home apps, `tap` on the right touch node and the 2-hour awake limit: [#25](https://github.com/pragyaangaur/inkwell/pull/25), [#28](https://github.com/pragyaangaur/inkwell/pull/28), [#29](https://github.com/pragyaangaur/inkwell/pull/29), [#31](https://github.com/pragyaangaur/inkwell/pull/31), merged and in v1.6.0 (common) and v1.7.0 (PW4).
+  - [x] Software update over Wi-Fi with rollback: [#26](https://github.com/pragyaangaur/inkwell/pull/26) for #6, merged; in the beta builds v1.8.0-beta (common) and v1.9.0-beta (PW4) so far.
 
 ## Notes
 

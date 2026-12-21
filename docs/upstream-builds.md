@@ -1,8 +1,8 @@
 # Installing an Inkwell PR build, and going back
 
-The fixes made on this device went to Inkwell as PRs. Most are merged and
-released; the rest are open. To run an open one, install its apps over SSH
-with `scripts/inkwell-build.sh`. It backs up what it replaces on the Kindle's
+The fixes made on this device went to Inkwell as PRs, and all of them are now
+merged. To try a branch before it is released, install its apps over SSH with
+`scripts/inkwell-build.sh`. It backs up what it replaces on the Kindle's
 drive, and `restore` puts that back.
 
 ## Merged and released
@@ -39,7 +39,15 @@ The stack's PRs all targeted `main`, because GitHub cannot base a PR on a
 branch that exists only in a fork. A comment on #16 asks upstream to turn on
 stacked PRs, so later stacks show only their own commits.
 
-## Open PRs
+## Merged on 2026-12-19
+
+#25, #28, #29 and #31 are in [v1.6.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.6.0)
+(common) and [v1.7.0](https://github.com/pragyaangaur/inkwell/releases/tag/v1.7.0)
+(PW4 edition). #26 merged later the same day and is only in the beta builds so
+far: [v1.8.0-beta.2](https://github.com/pragyaangaur/inkwell/releases/tag/v1.8.0-beta.2)
+(common) and [v1.9.0-beta.2](https://github.com/pragyaangaur/inkwell/releases/tag/v1.9.0-beta.2)
+(PW4 edition). #31, the 2-hour limit on keeping SSH awake, is described in
+[battery.md](battery.md).
 
 | PR                                                     | Issue                                                    | What                                                      | Device test on the PW4                                  |
 | ------------------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------- |
@@ -56,9 +64,9 @@ that does not keep its home screen up for 20 s is rolled back at the next
 boot. A manual rollback is in Settings and in a new **Inkwell: roll back**
 library script. The update carries over the home app list (with Verso),
 `/etc/dropbear` host keys, `/root` and the paths in `/etc/own/keep`. It
-refuses every release up to 1.5.1, because those cannot roll back, so it works
-only from the first release after #26 merges. Until then, update by hand as
-the release notes say.
+refuses every release up to 1.5.1, because those cannot roll back. So install
+a beta with #26 over USB once; after that, Settings → Software update works,
+and **Beta releases** on the same screen also offers prereleases.
 
 **Home (#28).** Home read at most 16 apps. With Library the stock list is 16,
 so an added entry such as Verso did not show, and a drag to reorder deleted

@@ -19,8 +19,8 @@ PRs, so the next stack does not repeat its lower commits in every PR.
 - **Software update (#26).** Settings checks GitHub, verifies `SHA256SUMS`,
   stages the image, and `boot.sh` installs it at the next restart with
   automatic and manual rollback. Home apps, SSH host keys, `/root` and
-  `/etc/own/keep` carry over. Tested on the PW4, but it works only from the
-  first release after it merges.
+  `/etc/own/keep` carry over. Tested on the PW4. It refuses releases up to
+  1.5.1, so it starts with the first release that has it.
 - **Home (#28)** shows 20 apps and no longer deletes hidden lines on a drag.
   **Tap (#29)** finds the touch panel, which is `event2` on the PW4.
 
@@ -46,5 +46,6 @@ A port to the Xteink X4C is not feasible: the binary is 26.8 MB against a
 ## Still open
 
 - An overnight battery test of `fix/awake-expiry` (2 h limit on Keep on while
-  asleep, Suspend/Resume lines in `battery.log`) is running.
+  asleep, Suspend/Resume lines in `battery.log`); the result is in
+  [../docs/battery.md](../docs/battery.md).
 - #18: sleep and wake while turned.
