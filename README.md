@@ -13,6 +13,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 - Host: macOS, talking to the Kindle over Wi-Fi SSH and the USB network link.
 - Preferred reader: Verso, by the owner's judgement, now started from the Inkwell home screen; Books is the Inkwell-native option.
 - Library server: BookOrbit (Docker) on the Mac, serving `~/Books`.
+- Upstream: fixes from this device are merged through Inkwell v1.7.0 (PW4 edition); details in [docs/upstream-builds.md](docs/upstream-builds.md). Xteink X4C research lives in [my-xteink](https://github.com/jellydn/my-xteink).
 
 ## Knowledge base
 
@@ -59,7 +60,11 @@ froze, and why. The custom pieces are kept here in full:
 - `scripts/library.c` - a Library app that lists the BookOrbit OPDS feed on the Kindle and downloads a book straight into Books.
 - `configs/` - example launcher list and Dashboard configuration.
 
-## Roadmap
+## Milestones (all complete)
+
+Everything on the original roadmap is done. Upstream follow-ups are tracked in
+[docs/upstream-builds.md](docs/upstream-builds.md) and
+[resources/links.md](resources/links.md).
 
 - [x] Document the device, boot model and SSH access.
 - [x] Customise the launcher, fonts and Books reading CSS.
@@ -68,11 +73,11 @@ froze, and why. The custom pieces are kept here in full:
 - [x] Back up every book from the Kindle into BookOrbit.
 - [x] Sync DRM-free Apple Books into BookOrbit and onto the Kindle.
 - [x] Browse the BookOrbit catalogue on the device and download from it (Library app).
-- [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK); only Verso stays installed.
+- [x] Try the stock reader apps (CrossPoint, KOReader, ShamsaInk, Verso, AnkINK). KOReader and ShamsaInk were removed; Verso is the daily reader and CrossPoint build `ea8b0f5` is kept for the exit-watchdog test.
 - [x] Overnight battery test. The SSH wake flag kept the Kindle up all night (1–1.8%/h); it now suspends after 2 hours (Inkwell #31), and a suspended night measured 0.55%/h.
-- [ ] CrossPoint starts from the stock UI, but an exit can hang: on build ea8b0f5 the exit watchdog gives the UI back after 15 s, yet CrossPoint keeps running until a reboot (reported upstream as #10).
+- [x] CrossPoint from the stock UI: the exit watchdog gives the Kindle UI back after 15 s; the app-side hang is still reported upstream as [chamnit/crosspoint-kindle#10](https://github.com/chamnit/crosspoint-kindle/issues/10). No longer blocks this setup.
 - [x] Verso runs under Inkwell from a home entry, with a powerd-free Kindle mode (draft [ShaderCompilation/Verso#118](https://github.com/ShaderCompilation/Verso/pull/118), findings on [#102](https://github.com/ShaderCompilation/Verso/issues/102)); used daily. A port to the Xteink X4C is not feasible.
-- [ ] Landscape reading in Books: [#18](https://github.com/pragyaangaur/inkwell/pull/18) for #15 is merged and in v1.5.1 (PW4 edition); sleep and wake while turned still to check.
+- [x] Landscape reading in Books: [#18](https://github.com/pragyaangaur/inkwell/pull/18) for [#15](https://github.com/pragyaangaur/inkwell/issues/15) merged and shipped in v1.5.1 (PW4 edition). Residual edge-case checks are noted in [docs/reading-experience.md](docs/reading-experience.md).
 - [x] Send fixes upstream ([device results](docs/upstream-builds.md#merged-and-released)).
   - [x] Ghosting, text settings, dictionary, highlights and CI: [#16](https://github.com/pragyaangaur/inkwell/pull/16) to [#21](https://github.com/pragyaangaur/inkwell/pull/21), merged and released in v1.4.0 (common) and v1.5.x (PW4).
   - [x] Wi-Fi back after a suspend on the PW4: [#24](https://github.com/pragyaangaur/inkwell/pull/24) for #23, merged and in v1.5.1.
