@@ -23,6 +23,7 @@ Inspired by [Learn in Public](https://learninpublic.org/), [my-ai-tools](https:/
 | Jailbreak       | [How the device got here, and where to read up](docs/jailbreak.md)     |
 | Apps            | [Launcher list and custom apps](docs/apps-and-launcher.md)             |
 | Reading         | [Books, fonts and reading CSS](docs/reading-experience.md)             |
+| Sleep screen    | [Choosing a sleep screen or picture slideshow](docs/sleep-screen.md)   |
 | Comics          | [CBZ, Panels mode and panel detection](docs/comics.md)                |
 | E-ink refresh   | [Why ghosting built up, and the fix](docs/eink-refresh.md)             |
 | Upstream builds | [Install an Inkwell PR build, and go back](docs/upstream-builds.md)    |
