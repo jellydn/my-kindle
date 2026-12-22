@@ -26,6 +26,7 @@ Issues opened from this device:
 | [#23](https://github.com/pragyaangaur/inkwell/issues/23) | Wi-Fi does not come back after suspend on the PW4      |
 | [#27](https://github.com/pragyaangaur/inkwell/issues/27) | `tap` sends touches to the power chip on the PW4       |
 | [#39](https://github.com/pragyaangaur/inkwell/issues/39) | Touchy-pad style USB touchpad / macropad app           |
+| [#41](https://github.com/pragyaangaur/inkwell/issues/41) | Direction: community app catalog / app store           |
 
 Pull requests from this device, from [jellydn/inkwell](https://github.com/jellydn/inkwell). Device test results are in [../docs/upstream-builds.md](../docs/upstream-builds.md).
 
