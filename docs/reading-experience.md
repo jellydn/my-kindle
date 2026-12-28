@@ -165,8 +165,8 @@ Inkwell-native alternative.
 
 ## Dashboard reading stats
 
-`dashboard-fetch` (patched, see `scripts/dashboard-reading-stats.patch`)
-shows on the Dashboard:
+`scripts/dashboard-lines.sh` (see [dashboard.md](dashboard.md)) shows on the
+Dashboard:
 
 - the last book and its progress, read from `/mnt/us/linux/reader/*.txt`;
 - how many books have been opened;

@@ -3,31 +3,24 @@
 ![Dashboard: weather, calendar, AI usage, reading and to-do](images/dashboard.png)
 
 The Dashboard app shows the weather, the next days, the calendar events, and a
-section of labelled lines. The app draws the lines only when
-`dashboard.conf` has a `server =` entry; `dashboard-fetch` fills them.
+section of labelled lines. The lines here come from
+[`../scripts/dashboard-lines.sh`](../scripts/dashboard-lines.sh), copied to
+`linux/dashboard-lines.sh` on the Kindle's drive. Inkwell's `dashboard-fetch`
+runs it at each fetch and shows the `srvtitle` and `line` rows it prints, also
+without a `server =` entry (the hook in
+[jellydn/inkwell `feat/dashboard-lines`](https://github.com/jellydn/inkwell/tree/feat/dashboard-lines),
+proposed upstream).
 
-## Why the to-do lines were invisible
+## Why a script on the drive
 
-The cache already held them (`srvtitle`, `line …`) but the screen did not: the
-app's `has_server` flag, set by the `server =` key in `dashboard.conf`, gates
-the whole section (`src/ui/dashboard.c`, `server_height()`). The example config
-ships with `server` commented out, so a device that computes its own lines
-never showed them.
-
-Fix, applied here:
-
-```
-# dashboard.conf
-server = local
-```
-
-`dashboard-fetch` ignores a base that is not an `http` URL, so `local` costs no
-request (patch: [../scripts/dashboard-ai-usage.patch](../scripts/dashboard-ai-usage.patch)).
-Reopen the Dashboard after changing the file; it reads the config at start.
+Two patches to `/usr/local/bin/dashboard-fetch` did this before, with
+`server = local` in `dashboard.conf` to keep the section on screen. The update
+to 1.8.0-beta.9 over Wi-Fi replaced `/usr/local/bin`, so both were gone and the
+stock script read `local` as an address (`Server: unknown url type`). The drive
+stays through updates, so the script does too. Take `server = local` out of
+`dashboard.conf` when you switch.
 
 ## Reading and to-do lines
-
-From `scripts/dashboard-reading-stats.patch`, applied to the device:
 
 - last book, page and progress, read from Books' state files in
   `/mnt/us/linux/reader/`;
@@ -63,14 +56,15 @@ ai_usage = http://192.168.1.38:8787/usage
 ai_usage_token = <token>
 ```
 
-`dashboard-fetch` asks for it with a short timeout and appends the rows above
-the reading lines; when the Mac is asleep or the token is wrong the request
+`dashboard-lines.sh` asks for it with a 10 second timeout and prints the rows
+above the reading lines; when the Mac is asleep or the token is wrong the request
 fails quietly and the section falls back to `Reading & to-do`.
 
 Check it from the device without touching the screen:
 
 ```sh
 curl -s -H "X-Inkwell-Token: <token>" http://192.168.1.38:8787/usage
+sh /mnt/us/linux/dashboard-lines.sh
 /usr/local/bin/dashboard-fetch
 tail -12 /mnt/us/linux/dashboard.cache
 ```

@@ -51,8 +51,7 @@ Notes and small pieces of code from actually using the device: what worked, what
 froze, and why. The custom pieces are kept here in full:
 
 - `scripts/todo.c` - a Todo app for Inkwell's launcher, built against Inkwell's own UI headers.
-- `scripts/dashboard-reading-stats.patch` - a patch for `dashboard-fetch` that shows the last book, progress and open todo items on the Dashboard.
-- `scripts/dashboard-ai-usage.patch` - shows that section even without a server (`server = local`) and adds AI usage from CodexBar.
+- `scripts/dashboard-lines.sh` - the Dashboard's own lines: AI usage from CodexBar, the last book, progress and open todo items. It goes in `linux/` on the drive, so updates keep it.
 - `scripts/ai-usage-endpoint.py` - serves CodexBar's numbers to the Dashboard from the Mac.
 - `scripts/install-fonts.sh` - installs the OFL reading faces into Inkwell's font folder.
 - `scripts/set-reading-font.sh` - makes Books actually use Literata (MuPDF needs an explicit `@font-face`, it does not scan the font folder). Only needed without [Inkwell#17](https://github.com/pragyaangaur/inkwell/pull/17), which adds a font setting.
