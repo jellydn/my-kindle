@@ -76,18 +76,27 @@ is mounted `noexec` under Inkwell.
 
 ### Continue (`/usr/local/bin/continue-reading`)
 
-Opens the most recently read book directly in Books. Books accepts a file
-path as its first argument, and each book's state file in
-`/mnt/us/linux/reader/` records its path:
+Opens the book read last directly in Books, and the Books library when there
+is none. Books accepts a file path as its first argument, and each book's state
+file in `/mnt/us/linux/reader/` records its `path` and when it was last
+`opened`. The newest file there is not always a book: Books also keeps
+`settings.txt` and `dictionaries.txt` in that folder and rewrites them, so the
+script picks the book with the newest `opened` time whose file still exists:
 
 ```sh
 #!/bin/sh
+# Continue: opens the book read last in Books. Each book's state is
+# /mnt/us/linux/reader/<id>.txt, with a "path" line and an "opened" line (when
+# it was last read). settings.txt and dictionaries.txt are there too, with no
+# path, and Books rewrites them, so the newest file is not always a book.
+# A book that was deleted is skipped. With none left, Books opens its library.
 R=/mnt/us/linux/reader
-f=$(ls -t "$R"/*.txt 2>/dev/null | head -n 1)
-[ -n "$f" ] || exit 0
-p=$(sed -n 's/^path //p' "$f" | head -n 1)
-[ -n "$p" ] || exit 0
-exec /usr/local/bin/books "$p"
+p=$(awk 'FNR == 1 { if (p != "") print o + 0 "\t" p; p = ""; o = 0 }
+         /^path / { p = substr($0, 6) } /^opened / { o = $2 }
+         END { if (p != "") print o + 0 "\t" p }' "$R"/*.txt 2>/dev/null |
+    sort -rn | cut -f 2- | while read -r b; do [ -f "$b" ] && { echo "$b"; break; }; done)
+[ -n "$p" ] && exec /usr/local/bin/books "$p"
+exec /usr/local/bin/books
 ```
 
 ### Library (`scripts/library.c`)
