@@ -99,6 +99,19 @@ p=$(awk 'FNR == 1 { if (p != "") print o + 0 "\t" p; p = ""; o = 0 }
 exec /usr/local/bin/books
 ```
 
+It survives an update over Wi-Fi. The update keeps the home screen's apps,
+and the programs of apps you added that the new version does not have.
+`/usr/local/bin/continue-reading` is also listed in `/etc/own/keep`, so the
+update keeps this copy even if a later version ships its own. (The Dashboard
+patches were lost because they changed `dashboard-fetch`, a file Inkwell
+ships; see [dashboard.md](dashboard.md).) To set it up on a new install:
+
+```sh
+cp /etc/own/keep /root/keep.bak
+grep -qxF /usr/local/bin/continue-reading /etc/own/keep ||
+    echo /usr/local/bin/continue-reading >> /etc/own/keep
+```
+
 ### Library (`scripts/library.c`)
 
 Browses the BookOrbit catalogue over OPDS, downloads a book into
